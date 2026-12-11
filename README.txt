@@ -44,3 +44,11 @@ PEMERIKSAAN:
 - Empat bagian formulir terletak dalam satu layar form.
 - Mesin PDF dimuat saat diperlukan, bukan pada pembukaan awal.
 - Uji akhir pada iPhone/Android dan hasil cetak PDF tetap diperlukan sebelum operasional.
+
+
+V8 HOTFIX — PDF LOADER
+- Memperbaiki pemuatan pdf-lib yang pada V7 hanya mencoba satu CDN.
+- Loader sekarang mencoba file lokal terlebih dahulu, lalu cdnjs, jsDelivr, dan unpkg sebagai fallback.
+- Service worker mengelola cache untuk ketiga host CDN agar file library yang berhasil dimuat dapat digunakan kembali saat offline.
+- Cache service worker dinaikkan ke V8.
+- Saat pertama kali memuat library, koneksi internet tetap diperlukan jika belum ada salinan cache lokal.

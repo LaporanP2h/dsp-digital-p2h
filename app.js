@@ -35,17 +35,34 @@ function checkAt(page,x,y){const c=PDFLib.rgb(.04,.13,.08);page.drawLine({start:
 function drawSig(page,data,box){if(!data)return;return fetch(data).then(r=>r.arrayBuffer()).then(bytes=>page.doc.embedPng(bytes)).then(img=>{const pad=3;page.drawImage(img,{x:X(box.x+pad),y:Y(box.y+box.h-pad),width:X(box.w-pad*2),height:X(box.h-pad*2)});});}
 function dateText(){const d=v('date');return d?new Date(d+'T00:00:00').toLocaleDateString('id-ID') : '';}
 let pdfLibPromise=null;
-function loadPDFLib(){
- if(window.PDFLib)return Promise.resolve();
+async function loadPDFLib(){
+ if(window.PDFLib)return;
  if(pdfLibPromise)return pdfLibPromise;
- pdfLibPromise=new Promise((resolve,reject)=>{
-   const s=document.createElement('script');
-   s.src='https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js';
-   s.onload=()=>window.PDFLib?resolve():reject(new Error('Pustaka PDF tidak tersedia'));
-   s.onerror=()=>reject(new Error('Gagal memuat pustaka PDF. Sambungkan internet lalu coba lagi.'));
-   document.head.appendChild(s);
- });
- return pdfLibPromise.catch(e=>{pdfLibPromise=null;throw e});
+ const sources=[
+  './pdf-lib.min.js',
+  'https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js',
+  'https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js',
+  'https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js'
+ ];
+ pdfLibPromise=(async()=>{
+  const errors=[];
+  for(const src of sources){
+   try{
+    await new Promise((resolve,reject)=>{
+     const script=document.createElement('script');
+     script.src=src;
+     script.async=true;
+     script.crossOrigin='anonymous';
+     script.onload=()=>window.PDFLib?resolve():reject(new Error('Library termuat tetapi PDFLib tidak ditemukan'));
+     script.onerror=()=>{script.remove();reject(new Error('Gagal memuat '+src))};
+     document.head.appendChild(script);
+    });
+    return;
+   }catch(error){errors.push(error.message)}
+  }
+  throw new Error('Mesin PDF tidak dapat dimuat. Periksa koneksi internet, lalu muat ulang aplikasi. Detail: '+errors.join(' | '));
+ })();
+ try{await pdfLibPromise}catch(error){pdfLibPromise=null;throw error}
 }
 async function makePDF(){
  if(!v('date')||!v('unit')||!v('driver')||!v('inspector')){alert('Tanggal, nomor unit, nama driver/pembuat, dan nama pemeriksa wajib diisi.');return}
