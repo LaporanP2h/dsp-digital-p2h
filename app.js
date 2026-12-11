@@ -38,14 +38,15 @@ async function makePDF(){
  if(!v('date')||!v('unit')||!v('driver')||!v('inspector')){alert('Tanggal, nomor unit, nama driver/pembuat, dan nama pemeriksa wajib diisi.');return}
  if(!window.PDFLib){alert('Pustaka PDF belum siap. Buka aplikasi saat online, lalu muat ulang.');return}
  const anyTrip=Array.from({length:6},(_,i)=>i+1).filter(i=>['start','end','km1','km2','hm1','hm2','route','job','driver'].some(k=>v(`t${i}${k}`)));
- const missing=anyTrip.filter(i=>!v(`t${i}driver`));if(missing.length){alert('Isi nama driver untuk perjalanan: '+missing.join(', '));return}
+ const driverRequired=Array.from({length:6},(_,i)=>i+1).filter(i=>v(`t${i}km1`)||v(`t${i}km2`)||v(`t${i}job`));
+ const missing=driverRequired.filter(i=>!v(`t${i}driver`));if(missing.length){alert('Isi nama driver untuk perjalanan yang memiliki KM atau Job/Pekerjaan: '+missing.join(', '));return}
  try{
  $('status').textContent='Menyusun PDF pada master resmi DSP…';
  const response=await fetch('FORM_P2H.pdf');if(!response.ok)throw Error('File master FORM_P2H.pdf tidak ditemukan');
  const pdf=await PDFLib.PDFDocument.load(await response.arrayBuffer()),page=pdf.getPages()[0],font=await pdf.embedFont(PDFLib.StandardFonts.Helvetica),bold=await pdf.embedFont(PDFLib.StandardFonts.HelveticaBold);
  const date=dateText();
  // P2H identity row: fill only the blank value cells, centered in their respective cells.
- textAt(page,font,date,249,169,8,'center',88);textAt(page,font,v('unit'),433,169,8,'center',90);textAt(page,font,v('meter'),646,169,8,'center',118);textAt(page,font,v('location'),830,169,8,'center',90);
+ textAt(page,font,date,190,169,8,'center',180);textAt(page,font,v('unit'),392,169,8,'center',170);textAt(page,font,v('meter'),599,169,8,'center',200);textAt(page,font,v('location'),830,169,8,'center',145);
  if(v('shift')==='S')checkAt(page,956,166);if(v('shift')==='M')checkAt(page,992,166);
  // Surface checks: eight rows, plus oil/water leak selector in the dedicated mini-cells.
  const surfaceY=[263,288,312,342,374,404,434,462];
@@ -58,32 +59,34 @@ async function makePDF(){
  rightY.forEach((y,i)=>{const s=selected('c'+(i+11));if(s==='Baik')checkAt(page,907,y);if(s==='Tidak Baik')checkAt(page,972,y)});
  // Fuel and P2H sign-off / condition note.
  textAt(page,font,v('fuelMeter'),155,576,8,'center',125);textAt(page,font,v('fuelLiter'),292,576,8,'center',110);
- textAt(page,font,v('driver'),155,671,8,'center',125);textAt(page,font,v('inspector'),291,671,8,'center',115);
+ textAt(page,font,v('driver'),155,638,8,'center',125);textAt(page,font,v('inspector'),291,638,8,'center',115);
  // Note box: wrap into up to 3 short lines so it stays inside the original field.
  const note=v('notes');if(note){const words=note.split(/\s+/);let lines=[],line='';for(const word of words){const test=line?line+' '+word:word;if(font.widthOfTextAtSize(test,8)>X(580)){lines.push(line);line=word}else line=test}if(line)lines.push(line);lines.slice(0,4).forEach((ln,i)=>textAt(page,font,ln,390,630+i*17,8,'left',600));}
  const driverSig=await pdf.embedPng(sig('sigDriver')),inspectorSig=await pdf.embedPng(sig('sigChecked'));
  page.drawImage(driverSig,{x:X(98),y:Y(694),width:X(110),height:X(40)});
  page.drawImage(inspectorSig,{x:X(238),y:Y(694),width:X(110),height:X(40)});
  // Daily Log Book identity strip.
- textAt(page,font,date,257,873,8,'center',125);textAt(page,font,v('unit'),500,873,8,'center',120);textAt(page,font,v('location'),744,873,8,'center',110);
+ textAt(page,font,date,203,873,8,'center',205);textAt(page,font,v('unit'),452,873,8,'center',205);textAt(page,font,v('location'),690,873,8,'center',205);
  if(v('shift')==='S')checkAt(page,919,870);if(v('shift')==='M')checkAt(page,980,870);
  // Six journey groups; each has two lines (Awal/Akhir). Driver cell is vertically merged per journey.
- const groupTops=[961,1014,1068,1122,1176,1230],lineGap=27;
+ const groupTops=[960,1014,1068,1122,1176,1230];
  for(let i=1;i<=6;i++){
-  const top=groupTops[i-1],yA=top+16,yB=top+42,has=anyTrip.includes(i);
+  const top=groupTops[i-1],yA=top+13.5,yB=top+40.5,has=anyTrip.includes(i);
   if(!has)continue;
-  textAt(page,font,v(`t${i}start`),216,yA,7.5,'center',68);textAt(page,font,v(`t${i}end`),216,yB,7.5,'center',68);
-  textAt(page,font,v(`t${i}km1`),310,yA,7.5,'center',105);textAt(page,font,v(`t${i}km2`),310,yB,7.5,'center',105);
-  textAt(page,font,v(`t${i}hm1`),427,yA,7.5,'center',105);textAt(page,font,v(`t${i}hm2`),427,yB,7.5,'center',105);
-  // Route and job are per trip, so print once in the upper half of the corresponding pair.
-  textAt(page,font,v(`t${i}route`),616,top+27,7.5,'center',250);
-  textAt(page,font,v(`t${i}job`),823,top+27,7.5,'center',145);
-  textAt(page,font,v(`t${i}driver`),953,top+29,7.5,'center',100);
+  textAt(page,font,v(`t${i}start`),216,yA,7.2,'center',68);textAt(page,font,v(`t${i}end`),216,yB,7.2,'center',68);
+  textAt(page,font,v(`t${i}km1`),310,yA,7.2,'center',105);textAt(page,font,v(`t${i}km2`),310,yB,7.2,'center',105);
+  textAt(page,font,v(`t${i}hm1`),427,yA,7.2,'center',105);textAt(page,font,v(`t${i}hm2`),427,yB,7.2,'center',105);
+  // Rute dan pekerjaan dicetak pada baris Awal agar tidak menimpa garis pemisah.
+  textAt(page,font,v(`t${i}route`),616,yA,7.2,'center',250);
+  textAt(page,font,v(`t${i}job`),823,yA,7.2,'center',145);
+  // Kolom pengemudi adalah sel gabungan; isi hanya jika ada KM atau Job/Pekerjaan.
+  if(v(`t${i}km1`)||v(`t${i}km2`)||v(`t${i}job`))
+   textAt(page,font,v(`t${i}driver`),953,top+27,7.2,'center',100);
  }
  // Bottom sign-off: same two names and signatures as the P2H block; do not ask for duplicate entry.
- textAt(page,font,v('driver'),260,1339,8,'center',145);textAt(page,font,v('inspector'),795,1339,8,'center',145);
- page.drawImage(driverSig,{x:X(348),y:Y(1356),width:X(112),height:X(34)});
- page.drawImage(inspectorSig,{x:X(890),y:Y(1356),width:X(112),height:X(34)});
+ textAt(page,font,v('driver'),265,1330,8,'center',145);textAt(page,font,v('inspector'),795,1330,8,'center',145);
+ page.drawImage(driverSig,{x:X(360),y:Y(1327),width:X(110),height:X(35)});
+ page.drawImage(inspectorSig,{x:X(891),y:Y(1327),width:X(110),height:X(35)});
  const out=await pdf.save(),blob=new Blob([out],{type:'application/pdf'}),filename=`DSP_P2H_${v('unit').replace(/[^a-z0-9_-]/gi,'_')}_${v('date')}.pdf`,file=new File([blob],filename,{type:'application/pdf'});
  const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=filename;a.click();setTimeout(()=>URL.revokeObjectURL(url),30000);
  $('status').textContent='PDF berhasil dibuat dan diunduh. Untuk WhatsApp, lampirkan PDF yang sudah terunduh.';
