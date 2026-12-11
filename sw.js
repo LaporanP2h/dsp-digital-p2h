@@ -1,4 +1,4 @@
-const CACHE='dsp-p2h-v1';
+const CACHE='dsp-p2h-v2';
 const ASSETS=['./','./index.html','./app.js','./manifest.webmanifest','./FORM_P2H.pdf','https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>Promise.all(ASSETS.map(async u=>{try{const r=await fetch(u,{mode:u.startsWith('http')?'cors':'same-origin'});if(r.ok)c.put(u,r.clone())}catch(err){}}))).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));

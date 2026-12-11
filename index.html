@@ -37,7 +37,7 @@ button{border:0;border-radius:11px;padding:12px 15px;font:750 13px system-ui;cur
 <div class="field"><label>KM / HM</label><input id="meter" inputmode="decimal" placeholder="Angka meter"></div>
 <div class="field"><label>Lokasi</label><input id="location" placeholder="Lokasi pemeriksaan"></div>
 <div class="field"><label>Shift</label><select id="shift"><option value="">Pilih shift</option><option value="S">S</option><option value="M">M</option></select></div>
-<div class="field"><label>Nama driver *</label><input id="driver" placeholder="Nama pengemudi" required></div>
+<div class="field"><label>Nama driver / dibuat oleh *</label><input id="driver" placeholder="Nama pengemudi" required></div>
 <div class="field"><label>Diperiksa oleh</label><input id="inspector" placeholder="Nama pemeriksa"></div>
 </div></section>
 <section class="card">
@@ -47,16 +47,11 @@ button{border:0;border-radius:11px;padding:12px 15px;font:750 13px system-ui;cur
 <div class="field" style="margin-top:9px"><label>Isi fuel · Liter</label><input id="fuelLiter" inputmode="decimal" placeholder="Jumlah liter"></div>
 <div class="section-title">Pemeriksaan kondisi komponen</div><div id="components"></div>
 <div class="field" style="margin-top:12px"><label>Catatan kondisi unit</label><textarea id="notes" rows="3" placeholder="Catat temuan atau kondisi kendaraan..."></textarea></div>
-<div class="section-title">Tanda tangan driver</div><canvas id="sigDriver" class="sig"></canvas><div class="sigrow"><span>Tanda tangan dengan jari / mouse</span><button class="mutedbtn" type="button" onclick="clearSig('sigDriver')">Hapus</button></div>
+<div class="section-title">Tanda tangan driver / pembuat</div><canvas id="sigDriver" class="sig"></canvas><div class="sigrow"><span>Satu tanda tangan digunakan pada kedua bagian formulir</span><button class="mutedbtn" type="button" onclick="clearSig('sigDriver')">Hapus</button></div>
 </section>
 <section class="card">
 <div class="kicker">03 · DAILY LOG BOOK · DSP/F/GA/006</div><h2>Catatan perjalanan</h2><p class="desc">Isi perjalanan yang dilakukan. Tersedia enam nomor perjalanan seperti formulir master.</p><div id="trips"></div>
-<div class="grid">
-<div class="field"><label>Dibuat oleh · Nama</label><input id="createdBy" placeholder="Nama pembuat"></div>
-<div class="field"><label>Diperiksa oleh · Nama</label><input id="checkedBy" placeholder="Nama pemeriksa"></div>
-</div>
-<div class="section-title">Tanda tangan pembuat</div><canvas id="sigCreated" class="sig"></canvas><div class="sigrow"><span>Tanda tangan pembuat</span><button class="mutedbtn" type="button" onclick="clearSig('sigCreated')">Hapus</button></div>
-<div class="section-title">Tanda tangan pemeriksa</div><canvas id="sigChecked" class="sig"></canvas><div class="sigrow"><span>Tanda tangan pemeriksa</span><button class="mutedbtn" type="button" onclick="clearSig('sigChecked')">Hapus</button></div>
+<div class="section-title">Tanda tangan pemeriksa</div><canvas id="sigChecked" class="sig"></canvas><div class="sigrow"><span>Satu tanda tangan pemeriksa digunakan pada kedua bagian formulir</span><button class="mutedbtn" type="button" onclick="clearSig('sigChecked')">Hapus</button></div>
 </section>
 <section class="card"><div class="kicker">04 · DOKUMEN</div><h2>PDF mengikuti master DSP</h2><p class="hint">PDF dibuat dengan formulir master asli sebagai latar belakang, sehingga garis, tabel, logo, dan tata letak tidak digambar ulang. Aplikasi menyimpan data isian sementara di perangkat ini. Untuk penggunaan offline, buka aplikasi sekali saat online agar aset dan pustaka PDF tersimpan di browser.</p><div id="status" class="status"></div></section>
 </main>

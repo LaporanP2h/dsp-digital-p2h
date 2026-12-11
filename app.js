@@ -13,12 +13,12 @@ for(let i=1;i<=6;i++)$('trips').insertAdjacentHTML('beforeend',`<div class="trip
 <div class="field wide"><label>Job / pekerjaan</label><input id="t${i}job" placeholder="Contoh: Antar jemput karyawan"></div>
 <div class="field wide"><label>Driver / pengemudi</label><input id="t${i}driver" placeholder="Nama driver"></div></div></div>`);
 $('date').value=new Date().toLocaleDateString('en-CA');
-const fieldIds=['date','unit','meter','location','shift','driver','inspector','fuelMeter','fuelLiter','notes','createdBy','checkedBy',...Array.from({length:6},(_,i)=>['start','end','km1','km2','hm1','hm2','route','job','driver'].map(k=>`t${i+1}${k}`)).flat()];
+const fieldIds=['date','unit','meter','location','shift','driver','inspector','fuelMeter','fuelLiter','notes',...Array.from({length:6},(_,i)=>['start','end','km1','km2','hm1','hm2','route','job','driver'].map(k=>`t${i+1}${k}`)).flat()];
 function saveDraft(){try{const d={};fieldIds.forEach(id=>d[id]=v(id));document.querySelectorAll('input[type=radio]:checked').forEach(x=>d['radio:'+x.name]=x.value);localStorage.setItem('dsp-p2h-draft',JSON.stringify(d));}catch(e){}}
 function restoreDraft(){try{const d=JSON.parse(localStorage.getItem('dsp-p2h-draft')||'{}');fieldIds.forEach(id=>{if(d[id]!==undefined)$(id).value=d[id]});Object.entries(d).filter(([k])=>k.startsWith('radio:')).forEach(([k,val])=>{let el=document.querySelector(`input[name="${k.slice(6)}"][value="${CSS.escape(val)}"]`);if(el)el.checked=true})}catch(e){}}
 document.addEventListener('input',saveDraft);document.addEventListener('change',saveDraft);restoreDraft();
 function setupSig(id){const c=$(id),ctx=c.getContext('2d');let drawing=false,last=null;function resize(){const ratio=window.devicePixelRatio||1,w=c.clientWidth,h=116;c.width=w*ratio;c.height=h*ratio;ctx.setTransform(ratio,0,0,ratio,0,0);ctx.lineWidth=2.1;ctx.lineCap='round';ctx.lineJoin='round';ctx.strokeStyle='#17251c'}resize();window.addEventListener('resize',()=>{const data=c.toDataURL();resize();const im=new Image();im.onload=()=>ctx.drawImage(im,0,0,c.clientWidth,116);im.src=data});function point(e){const r=c.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top}}c.addEventListener('pointerdown',e=>{drawing=true;last=point(e);c.setPointerCapture(e.pointerId);e.preventDefault()});c.addEventListener('pointermove',e=>{if(!drawing)return;const p=point(e);ctx.beginPath();ctx.moveTo(last.x,last.y);ctx.lineTo(p.x,p.y);ctx.stroke();last=p;e.preventDefault()});['pointerup','pointercancel','lostpointercapture'].forEach(ev=>c.addEventListener(ev,()=>drawing=false))}
-['sigDriver','sigCreated','sigChecked'].forEach(setupSig);
+['sigDriver','sigChecked'].forEach(setupSig);
 function clearSig(id){const c=$(id);c.getContext('2d').clearRect(0,0,c.width,c.height);saveDraft()}
 const sig=id=>$(id).toDataURL('image/png');
 const selected=name=>document.querySelector(`input[name="${name}"]:checked`)?.value||'';
@@ -54,6 +54,7 @@ async function makePDF(){
  put(page,font,v('driver'),60,615,10);put(page,font,v('inspector'),190,615,10);
  put(page,font,v('notes'),320,615,10);
  const dimg=await pdf.embedPng(sig('sigDriver'));page.drawImage(dimg,{x:px(60),y:py(675),width:px(65),height:px(25)});
+ const iimg=await pdf.embedPng(sig('sigChecked'));page.drawImage(iimg,{x:px(190),y:py(675),width:px(65),height:px(25)});
  // Logbook identity fields
  put(page,font,date,145,690,10);put(page,font,v('unit'),275,690,10);put(page,font,v('location'),505,690,10);if(v('shift')==='S')mark(page,690,690);if(v('shift')==='M')mark(page,720,690);
  const rowY=[755,779,803,827,851,875,899,923,947,971,995,1019];
@@ -64,9 +65,10 @@ async function makePDF(){
   put(page,font,v(`t${i}job`),585,y1,8);put(page,font,font?'':'',585,y2,8);
   put(page,font,v(`t${i}driver`)||v('driver'),790,y1,8);put(page,font,v(`t${i}driver`)||v('driver'),790,y2,8);
  }
- put(page,font,v('createdBy')||v('driver'),80,1120,9);put(page,font,v('checkedBy')||v('inspector'),520,1120,9);
- const cimg=await pdf.embedPng(sig('sigCreated'));page.drawImage(cimg,{x:px(270),y:py(1160),width:px(60),height:px(24)});
- const qimg=await pdf.embedPng(sig('sigChecked'));page.drawImage(qimg,{x:px(700),y:py(1160),width:px(60),height:px(24)});
+ put(page,font,v('driver'),80,1120,9);put(page,font,v('inspector'),520,1120,9);
+ // Reuse the same two captured signatures in the corresponding fields of both master forms.
+ page.drawImage(dimg,{x:px(270),y:py(1160),width:px(60),height:px(24)});
+ page.drawImage(iimg,{x:px(700),y:py(1160),width:px(60),height:px(24)});
  const out=await pdf.save(),blob=new Blob([out],{type:'application/pdf'}),filename=`DSP_P2H_${v('unit').replace(/[^a-z0-9_-]/gi,'_')}_${v('date')}.pdf`,file=new File([blob],filename,{type:'application/pdf'});
  const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=filename;a.click();setTimeout(()=>URL.revokeObjectURL(url),30000);
  $('status').textContent='PDF master berhasil dibuat dan diunduh. Bagikan file tersebut melalui WhatsApp.';
@@ -74,7 +76,7 @@ async function makePDF(){
  else{window.open('https://wa.me/?text='+encodeURIComponent(`Laporan DSP P2H unit ${v('unit')} tanggal ${date}. PDF sudah diunduh, silakan lampirkan file.`),'_blank')}
  }catch(e){console.error(e);$('status').textContent='Gagal membuat PDF: '+e.message;alert('Gagal membuat PDF: '+e.message)}
 }
-function resetForm(){if(!confirm('Hapus seluruh isian?'))return;document.querySelectorAll('input,textarea,select').forEach(e=>{if(e.type==='radio')e.checked=false;else e.value=''});$('date').value=new Date().toLocaleDateString('en-CA');['sigDriver','sigCreated','sigChecked'].forEach(clearSig);localStorage.removeItem('dsp-p2h-draft');saveDraft()}
+function resetForm(){if(!confirm('Hapus seluruh isian?'))return;document.querySelectorAll('input,textarea,select').forEach(e=>{if(e.type==='radio')e.checked=false;else e.value=''});$('date').value=new Date().toLocaleDateString('en-CA');['sigDriver','sigChecked'].forEach(clearSig);localStorage.removeItem('dsp-p2h-draft');saveDraft()}
 function updateOnline(){ $('offlineBadge').textContent=navigator.onLine?'● Online':'● Offline';$('offlineBadge').style.color=navigator.onLine?'#d9eee1':'#ffe0a6'}
 window.addEventListener('online',updateOnline);window.addEventListener('offline',updateOnline);updateOnline();
 if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
