@@ -34,9 +34,25 @@ function textAt(page,font,text,x,y,size=8,align='left',maxWidth=180){if(text===u
 function checkAt(page,x,y){const c=PDFLib.rgb(.04,.13,.08);page.drawLine({start:{x:X(x-5),y:Y(y+3)},end:{x:X(x-1),y:Y(y+7)},thickness:1.45,color:c});page.drawLine({start:{x:X(x-1),y:Y(y+7)},end:{x:X(x+8),y:Y(y-5)},thickness:1.45,color:c});}
 function drawSig(page,data,box){if(!data)return;return fetch(data).then(r=>r.arrayBuffer()).then(bytes=>page.doc.embedPng(bytes)).then(img=>{const pad=3;page.drawImage(img,{x:X(box.x+pad),y:Y(box.y+box.h-pad),width:X(box.w-pad*2),height:X(box.h-pad*2)});});}
 function dateText(){const d=v('date');return d?new Date(d+'T00:00:00').toLocaleDateString('id-ID') : '';}
+let pdfLibPromise=null;
+function loadPDFLib(){
+ if(window.PDFLib)return Promise.resolve();
+ if(pdfLibPromise)return pdfLibPromise;
+ pdfLibPromise=new Promise((resolve,reject)=>{
+   const s=document.createElement('script');
+   s.src='https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js';
+   s.onload=()=>window.PDFLib?resolve():reject(new Error('Pustaka PDF tidak tersedia'));
+   s.onerror=()=>reject(new Error('Gagal memuat pustaka PDF. Sambungkan internet lalu coba lagi.'));
+   document.head.appendChild(s);
+ });
+ return pdfLibPromise.catch(e=>{pdfLibPromise=null;throw e});
+}
 async function makePDF(){
  if(!v('date')||!v('unit')||!v('driver')||!v('inspector')){alert('Tanggal, nomor unit, nama driver/pembuat, dan nama pemeriksa wajib diisi.');return}
- if(!window.PDFLib){alert('Pustaka PDF belum siap. Buka aplikasi saat online, lalu muat ulang.');return}
+ if(!window.PDFLib){
+   $('status').textContent='Memuat mesin PDF…';
+   try{await loadPDFLib()}catch(e){$('status').textContent=e.message;alert(e.message);return}
+ }
  const anyTrip=Array.from({length:6},(_,i)=>i+1).filter(i=>['start','end','km1','km2','hm1','hm2','route','job','driver'].some(k=>v(`t${i}${k}`)));
  const driverRequired=Array.from({length:6},(_,i)=>i+1).filter(i=>v(`t${i}km1`)||v(`t${i}km2`)||v(`t${i}job`));
  const missing=driverRequired.filter(i=>!v(`t${i}driver`));if(missing.length){alert('Isi nama driver untuk perjalanan yang memiliki KM atau Job/Pekerjaan: '+missing.join(', '));return}

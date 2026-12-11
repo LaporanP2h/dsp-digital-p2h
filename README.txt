@@ -1,6 +1,6 @@
-DSP P2H DIGITAL V6 — CORPORATE BRAND & DAY/NIGHT MODE
+DSP P2H DIGITAL V7 — SIMPLE SINGLE-PAGE & LIGHTWEIGHT
 
-PAKET ROOT:
+PAKET FILE:
 - index.html
 - app.js
 - sw.js
@@ -10,33 +10,37 @@ PAKET ROOT:
 - DSP_EMBLEM.png
 - README.txt
 
-PEMBARUAN V6:
-- Warna dominan mode siang putih dan biru mengikuti identitas logo DSP.
-- Tombol Mode Siang / Mode Malam tersedia pada header.
-- Preferensi tema disimpan pada perangkat dan dipakai kembali saat aplikasi dibuka.
-- Logo resmi DSP dari file yang diberikan dipasang pada header aplikasi.
-- Logo lengkap DSP ditampilkan pada panel putih di atas formulir pengisian agar tulisan logo tetap terbaca dalam mode siang maupun malam.
-- Logo DSP dan emblem ikut dimasukkan ke cache offline.
-- Cache service worker dinaikkan ke versi V6.
+PERUBAHAN V7 BERDASARKAN MASUKAN:
+- Menghapus alur langkah 1–4 dan progress wizard.
+- Setelah tombol "Buka Form Pengisian" ditekan, seluruh bagian formulir langsung tampil dalam satu halaman panjang yang dapat discroll.
+- Bagian form tetap berurutan: Identitas, P2H, Daily Log Book, Dokumen.
+- Menghapus tulisan "Fixed Plant"; label aplikasi menggunakan "Departemen General Affair".
+- Logo DSP berada di atas formulir pengisian.
+- Tema dominan putih-biru dengan pilihan Mode Siang dan Mode Malam.
+- Dashboard awal disederhanakan menjadi tombol Buka Form Pengisian dan Lanjutkan Draft.
+- Tombol bawah hanya Reset dan Buat PDF & Bagikan.
+- PDF-lib tidak lagi diunduh saat aplikasi dibuka. Mesin PDF baru dimuat ketika pengguna menekan tombol Buat PDF.
+- Service worker tidak lagi mengunduh PDF master dan pustaka PDF saat instalasi awal; file besar dimuat saat diperlukan. Aset inti dan logo tetap dicache.
+- Cache diperbarui ke V7 agar perangkat mengambil versi baru.
 
 FUNGSI YANG DIPERTAHANKAN:
-- Dashboard dan alur bertahap 4 langkah.
-- Master PDF P2H kendaraan dan Daily Log Book tetap dipakai.
-- Enam perjalanan, KM/HM dan jam Awal/Akhir.
-- Input nama/tanda tangan Driver/Pembuat satu kali dan Pemeriksa satu kali.
-- Kolom Driver perjalanan di PDF hanya terisi jika ada KM awal/akhir atau Job/Pekerjaan.
-- Draft lokal, tanda tangan, dan pembuatan PDF.
+- Master PDF P2H kendaraan DSP dan Daily Log Book.
+- Enam perjalanan; jam, KM, HM awal dan akhir.
+- Nama/tanda tangan Driver-Pembuat dan Pemeriksa.
+- Nama driver perjalanan pada kolom paling kanan hanya dicetak bila perjalanan memiliki KM awal/akhir atau Job/Pekerjaan.
+- Draft lokal, tanda tangan, mode siang/malam, dan pembuatan PDF.
 
-PEMASANGAN:
+CARA DEPLOY:
 1. Extract ZIP.
-2. Upload dan replace seluruh file yang ada di root repository GitHub dengan semua file dalam paket ini (termasuk dua file PNG logo).
-3. Commit ke branch utama.
-4. Tunggu deployment Vercel selesai.
-5. Tutup PWA/browser sepenuhnya, buka ulang aplikasi saat online agar cache V6 terpasang.
-6. Coba Mode Siang dan Mode Malam; pastikan logo tampil; lakukan satu pengujian PDF.
+2. Upload dan replace seluruh file di root repository GitHub, termasuk DSP_LOGO.png dan DSP_EMBLEM.png.
+3. Commit ke branch utama dan tunggu Vercel Ready.
+4. Tutup aplikasi/PWA sepenuhnya, lalu buka ulang saat online agar cache V7 terpasang.
+5. Tekan Buka Form Pengisian. Semua bagian harus terlihat dalam satu halaman scroll.
+6. Uji penyimpanan draft dan pembuatan PDF.
 
-QA:
-- Ketiga file JavaScript lolos pemeriksaan sintaks.
+PEMERIKSAAN:
+- JavaScript lolos pemeriksaan sintaks.
 - Tidak ditemukan ID HTML ganda.
-- Tombol tema dan penyimpanan preferensi tema telah diperiksa pada source.
-- Tampilan visual aktual dan hasil PDF tetap perlu diverifikasi pada perangkat target setelah deployment.
+- Empat bagian formulir terletak dalam satu layar form.
+- Mesin PDF dimuat saat diperlukan, bukan pada pembukaan awal.
+- Uji akhir pada iPhone/Android dan hasil cetak PDF tetap diperlukan sebelum operasional.

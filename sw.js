@@ -1,5 +1,5 @@
-const CACHE='dsp-p2h-v6-brand-theme';
-const ASSETS=['./','./index.html','./app.js','./manifest.webmanifest','./FORM_P2H.pdf','./DSP_LOGO.png','./DSP_EMBLEM.png','https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js'];
+const CACHE='dsp-p2h-v7-light-singleform';
+const ASSETS=['./','./index.html','./app.js','./manifest.webmanifest','./DSP_LOGO.png','./DSP_EMBLEM.png'];
 self.addEventListener('install',event=>{event.waitUntil((async()=>{const cache=await caches.open(CACHE);for(const asset of ASSETS){try{const req=new Request(asset,{mode:asset.startsWith('http')?'cors':'same-origin'});const res=await fetch(req);if(res.ok)await cache.put(req,res.clone())}catch(e){}}await self.skipWaiting()})())});
 self.addEventListener('activate',event=>event.waitUntil((async()=>{const keys=await caches.keys();await Promise.all(keys.filter(k=>k!==CACHE).map(k=>caches.delete(k)));await self.clients.claim()})()));
 self.addEventListener('fetch',event=>{const req=event.request;if(req.method!=='GET')return;const url=new URL(req.url);if(url.origin!==location.origin&&url.hostname!=='cdn.jsdelivr.net')return;event.respondWith((async()=>{const cache=await caches.open(CACHE);const cached=await cache.match(req);if(cached)return cached;try{const response=await fetch(req);if(response.ok)cache.put(req,response.clone());return response}catch(e){if(req.mode==='navigate')return cache.match('./index.html');throw e}})())});

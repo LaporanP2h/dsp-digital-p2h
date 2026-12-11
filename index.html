@@ -84,34 +84,35 @@ body[data-theme="dark"] .theme-toggle{background:#ffffff20}
 @media(max-width:420px){.site-tag{font-size:8px}.theme-toggle{padding:6px 7px}.theme-toggle span:last-child{display:none}.form-brand img{height:70px}}
 </style>
 </head>
-<body>
+<body data-theme="light">
 <header class="hero">
-  <div class="hero-top"><span class="company-mark"><img src="DSP_EMBLEM.png" alt="Logo DSP"></span><span class="site-tag">GENERAL AFFAIR · TRANSPORT</span><button id="themeToggle" class="theme-toggle" type="button" aria-label="Aktifkan mode malam"><span id="themeIcon">☾</span><span id="themeText">Mode malam</span></button><span id="offlineBadge" class="online-pill">Memeriksa koneksi…</span></div>
+  <div class="hero-top"><span class="company-mark"><img src="DSP_EMBLEM.png" alt="Logo DSP"></span><span class="site-tag">DEPARTEMEN GENERAL AFFAIR</span><button id="themeToggle" class="theme-toggle" type="button" aria-label="Aktifkan mode malam"><span id="themeIcon">☾</span><span id="themeText">Mode malam</span></button><span id="offlineBadge" class="online-pill">Memeriksa koneksi…</span></div>
   <div class="hero-copy"><small>PT DUA SAMUDERA PERKASA</small><h1>P2H Kendaraan</h1><p>Inspeksi harian & Daily Log Book LV / Bus</p></div>
   <div class="hero-wave"></div>
 </header>
 <main>
 <div class="topline"><span id="screenCaption">Dashboard inspeksi kendaraan</span><span class="secure-label"><span class="secure-dot"></span> Draft tersimpan lokal</span></div>
 <section id="homeScreen" class="home-screen">
-  <div class="welcome"><div class="eyebrow">FIXED PLANT · GROGOT / BATU ENGAU</div><h2>Selamat datang</h2><p>Kelola pemeriksaan kendaraan dan catatan perjalanan dalam satu formulir digital.</p></div>
+  <div class="welcome">
+    <div class="eyebrow">DEPARTEMEN GENERAL AFFAIR · DSP</div>
+    <h2>P2H Kendaraan</h2>
+    <p>Form pemeriksaan harian kendaraan dan Daily Log Book LV / Bus.</p>
+  </div>
   <div class="home-card">
-    <div class="vehicle-illustration"><div class="road-line"></div><div class="vehicle-icon">🚙</div><div class="check-orbit">✓</div></div>
-    <div class="home-card-body"><span class="blue-chip">LV / BUS</span><h2>P2H Kendaraan</h2><p>Inspeksi kendaraan · 6 perjalanan · 2 tanda tangan</p>
-      <button id="continueDraft" class="primary home-primary" type="button" hidden>↻ &nbsp; Lanjutkan draft</button>
-      <button id="newForm" class="primary home-primary" type="button">＋ &nbsp; Form baru</button>
+    <div class="vehicle-illustration"><div class="vehicle-icon">🚙</div></div>
+    <div class="home-card-body">
+      <span class="blue-chip">LV / BUS</span>
+      <h2>Form P2H & Log Book</h2>
+      <p>Isi seluruh data dalam satu halaman. Draft tersimpan otomatis di perangkat.</p>
+      <button id="continueDraft" class="primary home-primary" type="button" hidden>Lanjutkan draft</button>
+      <button id="newForm" class="primary home-primary" type="button">Buka Form Pengisian</button>
       <p id="draftInfo" class="draft-info">Belum ada draft tersimpan</p>
     </div>
   </div>
-  <div class="home-features"><div><b>01</b><span>Identitas</span></div><div><b>02</b><span>Inspeksi P2H</span></div><div><b>03</b><span>Log Book</span></div><div><b>04</b><span>PDF</span></div></div>
 </section>
-<div id="formBrand" class="form-brand" hidden><img src="DSP_LOGO.png" alt="PT Dua Samudera Perkasa"><span>FORMULIR DIGITAL · GENERAL AFFAIR</span></div>
-<div id="wizardHeader" class="wizard-header" hidden>
-  <button id="backHome" class="back-home" type="button" aria-label="Kembali ke dashboard">‹</button>
-  <div class="wizard-heading"><strong id="wizardTitle">Data kendaraan</strong><span id="wizardSub">Langkah 1 dari 4</span></div>
-  <div class="progress-ring"><span id="wizardPercent">1/4</span></div>
-</div>
-<div id="stepTrack" class="step-track" hidden><div id="stepTrackFill"></div></div>
-<section class="card wizard-step" data-step="1" hidden><div class="kicker">01 · IDENTITAS</div><h2>Data kendaraan & petugas</h2><p class="desc">Identitas ini digunakan bersama pada P2H dan Daily Log Book.</p>
+<div id="formScreen" hidden>
+<div id="formBrand" class="form-brand"><img src="DSP_LOGO.png" alt="PT Dua Samudera Perkasa"><span>FORMULIR DIGITAL · GENERAL AFFAIR</span></div>
+<section class="card form-card"><div class="kicker">01 · IDENTITAS</div><h2>Data kendaraan & petugas</h2><p class="desc">Identitas ini digunakan bersama pada P2H dan Daily Log Book.</p>
 <div class="grid">
 <div class="field"><label>Tanggal *</label><input id="date" type="date" required></div>
 <div class="field"><label>Nomor unit *</label><input id="unit" placeholder="Contoh: LVJO-68" required></div>
@@ -123,7 +124,7 @@ body[data-theme="dark"] .theme-toggle{background:#ffffff20}
 </div>
 <div class="notice">Nama dan tanda tangan driver/pembuat cukup satu kali. Nama dan tanda tangan pemeriksa juga cukup satu kali. Keduanya otomatis digunakan pada bagian dokumen yang sesuai.</div>
 </section>
-<section class="card wizard-step" data-step="2" hidden><div class="kicker">02 · P2H · DSP/F/GA/007</div><h2>Pre-start harian inspeksi kendaraan</h2><p class="desc">Pilih kondisi untuk setiap item pemeriksaan.</p>
+<section class="card form-card"><div class="kicker">02 · P2H · DSP/F/GA/007</div><h2>Pre-start harian inspeksi kendaraan</h2><p class="desc">Pilih kondisi untuk setiap item pemeriksaan.</p>
 <div class="section-title">Pemeriksaan permukaan</div><div id="surface"></div>
 <div class="grid" style="margin-top:12px">
 <div class="field"><label>Isi fuel · KM / HM</label><input id="fuelMeter" placeholder="KM / HM"></div>
@@ -134,88 +135,19 @@ body[data-theme="dark"] .theme-toggle{background:#ffffff20}
 <div class="section-title">Tanda tangan Driver / Pembuat</div><canvas id="sigDriver" class="sig"></canvas><div class="sigrow"><span>Dipakai pada kolom Driver dan Dibuat Oleh</span><button class="mutedbtn" type="button" onclick="clearSig('sigDriver')">Hapus</button></div>
 <div class="section-title">Tanda tangan pemeriksa</div><canvas id="sigChecked" class="sig"></canvas><div class="sigrow"><span>Dipakai pada kolom Diperiksa Oleh</span><button class="mutedbtn" type="button" onclick="clearSig('sigChecked')">Hapus</button></div>
 </section>
-<section class="card wizard-step" data-step="3" hidden><div class="kicker">03 · DAILY LOG BOOK · DSP/F/GA/006</div><h2>Catatan perjalanan</h2><p class="desc">Enam nomor perjalanan sesuai master. Pengemudi dapat berbeda pada setiap perjalanan.</p><div id="trips"></div>
+<section class="card form-card"><div class="kicker">03 · DAILY LOG BOOK · DSP/F/GA/006</div><h2>Catatan perjalanan</h2><p class="desc">Enam nomor perjalanan sesuai master. Pengemudi dapat berbeda pada setiap perjalanan.</p><div id="trips"></div>
 <div class="notice">Setiap perjalanan memiliki nama driver sendiri. Jam, KM, dan HM dicatat untuk kondisi Awal dan Akhir. Rute serta pekerjaan dicatat satu kali pada perjalanan tersebut.</div>
 </section>
-<section class="card wizard-step" data-step="4" hidden><div class="kicker">04 · DOKUMEN</div><h2>PDF mengikuti master DSP</h2><p class="hint">PDF menggunakan formulir master asli sebagai latar belakang. Isian ditaruh pada kotak master. Draft disimpan di perangkat ini. Buka aplikasi sekali saat online agar master PDF dan pustaka PDF tersimpan untuk penggunaan offline.</p><div id="status" class="status"></div></section>
-</main>
-<div id="wizardActions" class="actions" hidden>
-  <button id="prevStep" class="mutedbtn" type="button">Kembali</button>
-  <button id="nextStep" class="primary" type="button">Lanjutkan →</button>
-  <button id="pdfStep" class="primary" type="button" hidden>Pratinjau / Buat PDF</button>
+<section class="card form-card"><div class="kicker">04 · DOKUMEN</div><h2>PDF mengikuti master DSP</h2><p class="hint">PDF menggunakan formulir master asli sebagai latar belakang. Isian ditaruh pada kotak master. Draft disimpan di perangkat ini. Buka aplikasi sekali saat online agar master PDF dan pustaka PDF tersimpan untuk penggunaan offline.</p><div id="status" class="status"></div></section>
 </div>
-<script src="https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
+</main>
+<div id="formActions" class="actions" hidden>
+  <button id="resetFormBtn" class="mutedbtn" type="button">Reset</button>
+  <button id="makePdfBtn" class="primary" type="button">Buat PDF & Bagikan</button>
+</div>
+
 <script src="app.js"></script>
-<script>
-(function(){
- const steps=[...document.querySelectorAll('.wizard-step')];
- const home=document.getElementById('homeScreen'), head=document.getElementById('wizardHeader'), brand=document.getElementById('formBrand'), track=document.getElementById('stepTrack'), actions=document.getElementById('wizardActions');
- const titles=['','Data pemeriksaan','Inspeksi P2H','Daily Log Book','Pratinjau dokumen'];
- let current=0;
- const draftKey='dsp-p2h-v3-draft';
- const hasDraft=()=>{try{const d=JSON.parse(localStorage.getItem(draftKey)||'{}');return Object.entries(d).some(([k,v])=>!k.startsWith('sig')&&String(v||'').trim()!=='')||!!d.sigDriver||!!d.sigChecked}catch(e){return false}};
- function countP2H(){
-   return document.querySelectorAll('#surface input[type=radio]:checked').length+
-          document.querySelectorAll('#components input[type=radio]:checked').length;
- }
- function updateWizardProgress(){
-   if(current===2)document.getElementById('wizardPercent').textContent=countP2H()+'/30';
- }
- function updateDraftCard(){
-   const yes=hasDraft(),btn=document.getElementById('continueDraft');
-   btn.hidden=!yes;
-   document.getElementById('draftInfo').textContent=yes?'Draft tersimpan di perangkat ini':'Belum ada draft tersimpan';
- }
- function show(n){
-   current=n;home.hidden=n!==0;head.hidden=n===0;brand.hidden=n===0;track.hidden=n===0;actions.hidden=n===0;
-   steps.forEach((el,i)=>el.hidden=(i+1)!==n);
-   if(n){
-     document.getElementById('wizardTitle').textContent=titles[n];
-     document.getElementById('wizardSub').textContent='Langkah '+n+' dari 4';
-     document.getElementById('wizardPercent').textContent=n===2?countP2H()+'/30':n+'/4';
-     document.getElementById('stepTrackFill').style.width=(n*25)+'%';
-     document.getElementById('screenCaption').textContent=titles[n];
-     document.getElementById('prevStep').textContent=n===1?'Dashboard':'Kembali';
-     document.getElementById('nextStep').hidden=n===4;
-     document.getElementById('pdfStep').hidden=n!==4;
-     if(n===4)document.getElementById('pdfStep').textContent='Buat PDF & Bagikan';
-   } else document.getElementById('screenCaption').textContent='Dashboard inspeksi kendaraan';
-   window.scrollTo({top:0,behavior:'smooth'});
- }
- document.getElementById('newForm').addEventListener('click',()=>{
-   if(hasDraft()&&!confirm('Mulai form baru? Semua isian dan tanda tangan pada draft saat ini akan dihapus.'))return;
-   if(hasDraft()){
-     document.querySelectorAll('input,textarea,select').forEach(el=>{if(el.type==='radio')el.checked=false;else el.value=''});
-     const d=document.getElementById('date');d.value=new Date().toLocaleDateString('en-CA');
-     ['sigDriver','sigChecked'].forEach(id=>{const c=document.getElementById(id);if(c)c.getContext('2d').clearRect(0,0,c.width,c.height)});
-     localStorage.removeItem(draftKey);
-   }
-   updateDraftCard();show(1);
- });
- document.getElementById('continueDraft').addEventListener('click',()=>show(1));
- document.getElementById('backHome').addEventListener('click',()=>show(0));
- document.getElementById('prevStep').addEventListener('click',()=>show(current===1?0:current-1));
- document.getElementById('nextStep').addEventListener('click',()=>{
-   if(current===1){
-     const required=['date','unit','driver','inspector'];
-     const missing=required.filter(id=>!document.getElementById(id).value.trim());
-     if(missing.length){alert('Lengkapi tanggal, nomor unit, Driver/Pembuat, dan Pemeriksa terlebih dahulu.');return}
-   }
-   if(current===2){
-     const total=document.querySelectorAll('#surface input[type=radio]:checked').length+document.querySelectorAll('#components input[type=radio]:checked').length;
-     const leak=document.querySelector('#surface input[name=leak]:checked');
-     if(total<30||!leak){if(!confirm('Masih ada item P2H yang belum diperiksa. Tetap lanjut ke Daily Log Book?'))return}
-   }
-   show(Math.min(4,current+1));
- });
- document.getElementById('pdfStep').addEventListener('click',()=>window.makePDF());
- updateDraftCard();
- document.addEventListener('input',updateDraftCard);
- document.addEventListener('change',updateDraftCard);
- window.addEventListener('storage',updateDraftCard);
- show(0);
-})();
-</script>
+
 
 
 <script>
@@ -237,6 +169,58 @@ body[data-theme="dark"] .theme-toggle{background:#ffffff20}
  let saved='light';try{saved=localStorage.getItem(key)||'light'}catch(e){}
  apply(saved);
  btn.addEventListener('click',()=>apply(body.dataset.theme==='dark'?'light':'dark'));
+})();
+</script>
+
+<script>
+(function(){
+ const home=document.getElementById('homeScreen');
+ const form=document.getElementById('formScreen');
+ const actions=document.getElementById('formActions');
+ const key='dsp-p2h-v3-draft';
+ function draftExists(){
+   try{
+     const d=JSON.parse(localStorage.getItem(key)||'{}');
+     return Object.entries(d).some(([k,v])=>!k.startsWith('sig')&&String(v||'').trim()!=='')||!!d.sigDriver||!!d.sigChecked;
+   }catch(e){return false}
+ }
+ function updateDraft(){
+   const exists=draftExists();
+   document.getElementById('continueDraft').hidden=!exists;
+   document.getElementById('draftInfo').textContent=exists?'Draft terakhir tersimpan otomatis':'Belum ada draft tersimpan';
+ }
+ function openForm(){
+   home.hidden=true;form.hidden=false;actions.hidden=false;
+   document.getElementById('formBrand').hidden=false;
+   window.scrollTo(0,0);
+ }
+ function goHome(){
+   if(!confirm('Kembali ke halaman awal? Draft tetap tersimpan.'))return;
+   form.hidden=true;actions.hidden=true;home.hidden=false;window.scrollTo(0,0);updateDraft();
+ }
+ document.getElementById('newForm').addEventListener('click',()=>{
+   if(draftExists()&&!confirm('Mulai form baru dan hapus isian sebelumnya?'))return;
+   if(draftExists()){
+     document.querySelectorAll('#formScreen input,#formScreen textarea,#formScreen select').forEach(el=>{
+       if(el.type==='radio')el.checked=false;else el.value='';
+     });
+     const date=document.getElementById('date');
+     date.value=new Date().toLocaleDateString('en-CA');
+     ['sigDriver','sigChecked'].forEach(id=>{
+       const c=document.getElementById(id);
+       if(c)c.getContext('2d').clearRect(0,0,c.width,c.height);
+     });
+     localStorage.removeItem(key);
+     if(typeof saveDraft==='function')saveDraft();
+   }
+   openForm();updateDraft();
+ });
+ document.getElementById('continueDraft').addEventListener('click',openForm);
+ document.getElementById('makePdfBtn').addEventListener('click',()=>window.makePDF());
+ document.getElementById('resetFormBtn').addEventListener('click',()=>window.resetForm());
+ document.addEventListener('input',updateDraft);
+ document.addEventListener('change',updateDraft);
+ updateDraft();
 })();
 </script>
 </body></html>
