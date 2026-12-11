@@ -1,18 +1,28 @@
-DSP DIGITAL P2H & LOG BOOK — PROTOTIPE
+DSP P2H DIGITAL — PAKET GITHUB / VERCEL
 
-DEPLOY KE GITHUB + VERCEL
-1. Buat repository GitHub baru, misalnya: dsp-digital-p2h
-2. Upload index.html ini ke ROOT repository (bukan di dalam folder lain).
-3. Commit changes.
-4. Buka Vercel > Add New > Project.
-5. Import repository dsp-digital-p2h.
-6. Framework Preset: Other.
-7. Build Command: kosongkan.
-8. Output Directory: . (atau biarkan default jika tidak diminta).
-9. Klik Deploy.
+UPLOAD SEMUA FILE INI KE ROOT REPOSITORY:
+- index.html
+- app.js
+- sw.js
+- manifest.webmanifest
+- FORM_P2H.pdf
 
-CATATAN
-- Ini prototipe frontend dan belum menyimpan data ke database.
-- Generator PDF memerlukan koneksi internet karena memakai jsPDF dari CDN.
-- Jika menu berbagi file didukung browser, pilih WhatsApp. Jika tidak, PDF diunduh dan perlu dilampirkan manual.
-- Tata letak PDF masih prototipe dan perlu dicocokkan lagi dengan master resmi DSP, termasuk logo, detail tabel, dan tanda tangan.
+Deploy di Vercel:
+Framework Preset: Other
+Build Command: kosong
+Output Directory: .
+
+FITUR:
+- Form mobile-first untuk HP.
+- Struktur isi mengikuti master PDF yang diberikan.
+- PDF dibuat dengan master PDF asli sebagai background (layout dasar, logo, tabel, garis dipertahankan).
+- Tanda tangan menggunakan canvas.
+- Draft isian disimpan lokal di browser.
+- Service worker menyimpan aset agar aplikasi dapat dibuka offline setelah kunjungan online pertama.
+
+CATATAN PENTING:
+- Offline membutuhkan HTTPS dan minimal satu kali membuka aplikasi saat online agar cache terisi.
+- Pustaka PDF (pdf-lib) diambil dari CDN dan dicache oleh service worker pada kunjungan awal.
+- Pengiriman WhatsApp: browser menampilkan menu berbagi jika mendukung; jika tidak, PDF diunduh dan WhatsApp dibuka untuk lampiran manual.
+- Koordinat overlay teks/tanda centang pada PDF adalah penyetelan awal prototipe; perlu diuji terhadap hasil cetak dan dikalibrasi sebelum dipakai sebagai dokumen resmi.
+- Database pusat/monitoring GA belum terhubung.

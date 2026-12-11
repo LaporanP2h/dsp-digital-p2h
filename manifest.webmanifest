@@ -1,0 +1,9 @@
+{
+  "name": "DSP P2H Digital",
+  "short_name": "DSP P2H",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f3f6f4",
+  "theme_color": "#123b2a",
+  "icons": []
+}
