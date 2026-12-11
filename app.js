@@ -24,15 +24,19 @@ const sig=id=>$(id).toDataURL('image/png');
 const selected=name=>document.querySelector(`input[name="${name}"]:checked`)?.value||'';
 function px(x){return x*612/918}function py(y){return 792-y*792/1188}
 function put(page,font,text,x,y,size=10){if(text===undefined||text===null||String(text)==='')return;page.drawText(String(text),{x:px(x),y:py(y),size:size*612/918,font,color:PDFLib.rgb(.08,.12,.09),maxWidth:px(250)})}
-function mark(page,x,y){put(page,helv,'✓',x,y,15)}
-let helv;
+function mark(page,x,y){
+ // Draw a vector checkmark instead of a Unicode glyph; this works with PDF standard fonts.
+ const color=PDFLib.rgb(.08,.12,.09);
+ page.drawLine({start:{x:px(x),y:py(y+3)},end:{x:px(x+4),y:py(y+7)},thickness:1.7,color});
+ page.drawLine({start:{x:px(x+4),y:py(y+7)},end:{x:px(x+13),y:py(y-3)},thickness:1.7,color});
+}
 async function makePDF(){
  if(!v('date')||!v('unit')||!v('driver')){alert('Tanggal, nomor unit, dan nama driver wajib diisi.');return}
  if(!window.PDFLib){alert('Pustaka PDF belum siap. Pastikan perangkat online sekali, lalu muat ulang.');return}
  try{
  $('status').textContent='Menyusun PDF pada formulir master...';
  const bytes=await fetch('FORM_P2H.pdf').then(r=>{if(!r.ok)throw Error('File master PDF tidak ditemukan');return r.arrayBuffer()});
- const pdf=await PDFLib.PDFDocument.load(bytes),page=pdf.getPages()[0],font=await pdf.embedFont(PDFLib.StandardFonts.Helvetica);helv=font;
+ const pdf=await PDFLib.PDFDocument.load(bytes),page=pdf.getPages()[0],font=await pdf.embedFont(PDFLib.StandardFonts.Helvetica);
  const date=new Date(v('date')+'T00:00:00').toLocaleDateString('id-ID');
  // Header metadata overlays placed inside the blank cells of the original master.
  put(page,font,date,145,112,11);put(page,font,v('unit'),260,112,11);put(page,font,v('meter'),390,112,11);put(page,font,v('location'),520,112,10);
