@@ -1,6 +1,6 @@
 {
-  "name": "DSP P2H Digital",
-  "short_name": "DSP P2H",
+  "name": "DSP GA Digital",
+  "short_name": "DSP GA",
   "start_url": "./",
   "display": "standalone",
   "background_color": "#f3f8fc",

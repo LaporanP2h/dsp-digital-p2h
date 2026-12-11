@@ -1,54 +1,41 @@
-DSP P2H DIGITAL V7 — SIMPLE SINGLE-PAGE & LIGHTWEIGHT
+DSP P2H DIGITAL V9 — LOCAL PDF ENGINE & PREVIEW
 
-PAKET FILE:
+ISI PAKET:
 - index.html
 - app.js
 - sw.js
 - manifest.webmanifest
-- FORM_P2H.pdf
+- FORM_P2H.pdf (master PDF asli untuk arsip/referensi)
+- master_bg.jpg (render master resmi DSP pada 240 dpi, dipakai mesin PDF lokal)
 - DSP_LOGO.png
 - DSP_EMBLEM.png
 - README.txt
 
-PERUBAHAN V7 BERDASARKAN MASUKAN:
-- Menghapus alur langkah 1–4 dan progress wizard.
-- Setelah tombol "Buka Form Pengisian" ditekan, seluruh bagian formulir langsung tampil dalam satu halaman panjang yang dapat discroll.
-- Bagian form tetap berurutan: Identitas, P2H, Daily Log Book, Dokumen.
-- Menghapus tulisan "Fixed Plant"; label aplikasi menggunakan "Departemen General Affair".
-- Logo DSP berada di atas formulir pengisian.
-- Tema dominan putih-biru dengan pilihan Mode Siang dan Mode Malam.
-- Dashboard awal disederhanakan menjadi tombol Buka Form Pengisian dan Lanjutkan Draft.
-- Tombol bawah hanya Reset dan Buat PDF & Bagikan.
-- PDF-lib tidak lagi diunduh saat aplikasi dibuka. Mesin PDF baru dimuat ketika pengguna menekan tombol Buat PDF.
-- Service worker tidak lagi mengunduh PDF master dan pustaka PDF saat instalasi awal; file besar dimuat saat diperlukan. Aset inti dan logo tetap dicache.
-- Cache diperbarui ke V7 agar perangkat mengambil versi baru.
+PERBAIKAN UTAMA V9:
+1. Pembuatan PDF tidak lagi memakai pdf-lib atau CDN eksternal. Tidak ada permintaan ke jsDelivr, cdnjs, atau unpkg saat membuat dokumen.
+2. Master resmi dirender menjadi latar 240 dpi dan ikut disimpan dalam paket. Service Worker menyimpan master_bg.jpg di cache perangkat.
+3. Pengisian teks, centang, dan tanda tangan dirender langsung di perangkat, kemudian dibungkus menjadi PDF satu halaman ukuran Letter sesuai ukuran master asli (612 x 792 pt).
+4. Koordinat dikalibrasi ulang menggunakan halaman master asli: identitas P2H, 30 item pemeriksaan, fuel, catatan, nama/tanda tangan, header Daily Log Book, enam perjalanan, dan pengesahan bawah.
+5. Setelah PDF dibuat, pratinjau tampil di dalam aplikasi. Pengguna dapat memilih Unduh PDF atau Bagikan PDF.
+6. Proses pembuatan memakai canvas lokal dan kompresi JPEG; tidak menunggu unduhan pustaka eksternal.
 
 FUNGSI YANG DIPERTAHANKAN:
-- Master PDF P2H kendaraan DSP dan Daily Log Book.
-- Enam perjalanan; jam, KM, HM awal dan akhir.
-- Nama/tanda tangan Driver-Pembuat dan Pemeriksa.
-- Nama driver perjalanan pada kolom paling kanan hanya dicetak bila perjalanan memiliki KM awal/akhir atau Job/Pekerjaan.
-- Draft lokal, tanda tangan, mode siang/malam, dan pembuatan PDF.
+- Tampilan satu halaman (single-page), tema siang/malam, logo DSP.
+- Draft otomatis di perangkat.
+- Delapan pemeriksaan permukaan, item komponen, dan pilihan kebocoran.
+- Enam perjalanan dengan jam, KM, HM awal/akhir, rute, pekerjaan, dan driver perjalanan.
+- Driver perjalanan dicetak pada kolom paling kanan hanya jika ada KM awal/akhir atau Job/Pekerjaan.
+- Nama dan tanda tangan Driver/Pembuat serta Pemeriksa hanya diisi satu kali, digunakan pada bagian P2H dan pengesahan Daily Log Book.
 
 CARA DEPLOY:
 1. Extract ZIP.
-2. Upload dan replace seluruh file di root repository GitHub, termasuk DSP_LOGO.png dan DSP_EMBLEM.png.
-3. Commit ke branch utama dan tunggu Vercel Ready.
-4. Tutup aplikasi/PWA sepenuhnya, lalu buka ulang saat online agar cache V7 terpasang.
-5. Tekan Buka Form Pengisian. Semua bagian harus terlihat dalam satu halaman scroll.
-6. Uji penyimpanan draft dan pembuatan PDF.
+2. Upload dan replace semua file di root repository GitHub, termasuk master_bg.jpg dan dua file logo PNG.
+3. Commit ke branch main dan tunggu Vercel berstatus Ready.
+4. Tutup aplikasi/PWA di HP sepenuhnya, buka ulang saat online agar cache V9 terpasang.
+5. Isi form uji, tekan Buat PDF & Bagikan. Pratinjau harus terbuka; coba Unduh PDF dan Bagikan PDF.
 
-PEMERIKSAAN:
-- JavaScript lolos pemeriksaan sintaks.
-- Tidak ditemukan ID HTML ganda.
-- Empat bagian formulir terletak dalam satu layar form.
-- Mesin PDF dimuat saat diperlukan, bukan pada pembukaan awal.
-- Uji akhir pada iPhone/Android dan hasil cetak PDF tetap diperlukan sebelum operasional.
-
-
-V8 HOTFIX — PDF LOADER
-- Memperbaiki pemuatan pdf-lib yang pada V7 hanya mencoba satu CDN.
-- Loader sekarang mencoba file lokal terlebih dahulu, lalu cdnjs, jsDelivr, dan unpkg sebagai fallback.
-- Service worker mengelola cache untuk ketiga host CDN agar file library yang berhasil dimuat dapat digunakan kembali saat offline.
-- Cache service worker dinaikkan ke V8.
-- Saat pertama kali memuat library, koneksi internet tetap diperlukan jika belum ada salinan cache lokal.
+CATATAN TEKNIS:
+- Ukuran halaman mengikuti master sumber: Letter 612 x 792 pt, bukan A4.
+- PDF keluaran menggunakan latar raster 240 dpi agar pembuatan cepat dan konsisten di browser HP. Tulisan dan tanda tangan dirender pada kanvas 240 dpi sebelum disimpan.
+- Pengujian source: JavaScript lolos pemeriksaan sintaks, ID HTML tidak ganda, PDF hasil uji valid satu halaman ukuran Letter.
+- Tetap lakukan uji akhir pada iPhone/Android operasional untuk memastikan alur berbagi file sesuai versi browser.

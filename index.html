@@ -82,6 +82,19 @@ body[data-theme="light"] .step-track div{background:linear-gradient(90deg,#1769a
 body[data-theme="dark"] .form-brand{background:#fff;border-color:#fff}
 body[data-theme="dark"] .theme-toggle{background:#ffffff20}
 @media(max-width:420px){.site-tag{font-size:8px}.theme-toggle{padding:6px 7px}.theme-toggle span:last-child{display:none}.form-brand img{height:70px}}
+
+/* V9 PDF preview */
+.pdf-preview{position:fixed;inset:0;z-index:9999;background:#07111eeF;display:flex;flex-direction:column;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom);}
+.pdf-preview[hidden]{display:none!important}
+.pdf-preview-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px;color:#fff;border-bottom:1px solid #ffffff22;flex-shrink:0}
+.pdf-preview-head strong{display:block;font-size:16px}.pdf-preview-head small{display:block;color:#b9cce0;font-size:11px;margin-top:4px}
+.preview-close{border:0;border-radius:50%;width:40px;height:40px;background:#ffffff1c;color:#fff;font-size:19px}
+.pdf-preview-body{flex:1;overflow:auto;padding:12px;display:flex;align-items:flex-start;justify-content:center;-webkit-overflow-scrolling:touch}
+.pdf-preview-body img{display:block;width:min(100%,760px);height:auto;background:#fff;box-shadow:0 6px 28px #0007;border-radius:2px}
+.pdf-preview-actions{display:flex;gap:10px;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:#101d30;border-top:1px solid #ffffff20;flex-shrink:0}
+.pdf-preview-actions button{flex:1;min-height:48px}
+body.preview-open{overflow:hidden}
+#makePdfBtn:disabled{opacity:.7;filter:saturate(.7)}
 </style>
 </head>
 <body data-theme="light">
@@ -138,12 +151,23 @@ body[data-theme="dark"] .theme-toggle{background:#ffffff20}
 <section class="card form-card"><div class="kicker">03 · DAILY LOG BOOK · DSP/F/GA/006</div><h2>Catatan perjalanan</h2><p class="desc">Enam nomor perjalanan sesuai master. Pengemudi dapat berbeda pada setiap perjalanan.</p><div id="trips"></div>
 <div class="notice">Setiap perjalanan memiliki nama driver sendiri. Jam, KM, dan HM dicatat untuk kondisi Awal dan Akhir. Rute serta pekerjaan dicatat satu kali pada perjalanan tersebut.</div>
 </section>
-<section class="card form-card"><div class="kicker">04 · DOKUMEN</div><h2>PDF mengikuti master DSP</h2><p class="hint">PDF menggunakan formulir master asli sebagai latar belakang. Isian ditaruh pada kotak master. Draft disimpan di perangkat ini. Buka aplikasi sekali saat online agar master PDF dan pustaka PDF tersimpan untuk penggunaan offline.</p><div id="status" class="status"></div></section>
+<section class="card form-card"><div class="kicker">04 · DOKUMEN</div><h2>PDF mengikuti master DSP</h2><p class="hint">PDF memakai master resmi DSP sebagai latar. Dokumen disusun langsung di perangkat, tanpa mengunduh mesin PDF dari server luar. Pratinjau tersedia sebelum diunduh atau dibagikan.</p><div id="status" class="status"></div></section>
 </div>
 </main>
 <div id="formActions" class="actions" hidden>
   <button id="resetFormBtn" class="mutedbtn" type="button">Reset</button>
   <button id="makePdfBtn" class="primary" type="button">Buat PDF & Bagikan</button>
+</div>
+<div id="pdfPreview" class="pdf-preview" hidden role="dialog" aria-modal="true" aria-label="Pratinjau PDF DSP">
+  <div class="pdf-preview-head">
+    <div><strong>Pratinjau dokumen DSP</strong><small id="pdfPreviewMeta">PDF siap</small></div>
+    <button id="pdfPreviewClose" class="preview-close" type="button" aria-label="Tutup pratinjau">✕</button>
+  </div>
+  <div class="pdf-preview-body"><img id="pdfPreviewImage" alt="Pratinjau hasil P2H dan Daily Log Book"></div>
+  <div class="pdf-preview-actions">
+    <button id="pdfDownloadBtn" class="mutedbtn" type="button">Unduh PDF</button>
+    <button id="pdfShareBtn" class="primary" type="button">Bagikan PDF</button>
+  </div>
 </div>
 
 <script src="app.js"></script>
@@ -218,6 +242,9 @@ body[data-theme="dark"] .theme-toggle{background:#ffffff20}
  document.getElementById('continueDraft').addEventListener('click',openForm);
  document.getElementById('makePdfBtn').addEventListener('click',()=>window.makePDF());
  document.getElementById('resetFormBtn').addEventListener('click',()=>window.resetForm());
+ document.getElementById('pdfPreviewClose').addEventListener('click',()=>window.closePdfPreview());
+ document.getElementById('pdfDownloadBtn').addEventListener('click',()=>window.downloadLatestPdf());
+ document.getElementById('pdfShareBtn').addEventListener('click',()=>window.shareLatestPdf());
  document.addEventListener('input',updateDraft);
  document.addEventListener('change',updateDraft);
  updateDraft();
