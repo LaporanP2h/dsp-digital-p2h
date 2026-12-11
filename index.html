@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#123b2a">
+<title>DSP Digital P2H & Log Book</title>
+<style>
+:root{--green:#123b2a;--green2:#1d6848;--bg:#f3f6f4;--line:#d9e1dc;--ink:#18231d;--muted:#66736b;--red:#b42318}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+header{background:linear-gradient(120deg,var(--green),var(--green2));color:white;padding:20px 16px 24px;border-radius:0 0 22px 22px}
+header .eyebrow{font-size:11px;letter-spacing:.13em;opacity:.8;font-weight:700}header h1{font-size:22px;margin:5px 0}header p{margin:0;color:#d9eee2;font-size:13px}
+main{max-width:850px;margin:0 auto;padding:14px 12px 110px}
+.progress{display:flex;gap:6px;margin:14px 0}.progress span{height:5px;border-radius:9px;background:#d6dfd9;flex:1}.progress span.active{background:var(--green2)}
+.card{background:white;border:1px solid var(--line);border-radius:16px;padding:16px;margin:12px 0;box-shadow:0 2px 8px #153b2910}
+h2{font-size:17px;margin:0 0 4px}h3{font-size:14px;margin:16px 0 8px;color:var(--green)}
+.sub{font-size:12px;color:var(--muted);margin:0 0 14px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.field{display:flex;flex-direction:column;gap:5px}.field.full{grid-column:1/-1}
+label{font-size:12px;font-weight:700;color:#46544b}
+input,select,textarea{width:100%;border:1px solid #cbd6ce;border-radius:10px;padding:11px 10px;background:white;color:var(--ink);font:inherit;min-width:0}
+input:focus,select:focus,textarea:focus{outline:2px solid #9ac8ad;border-color:var(--green2)}
+.checktable{display:grid;grid-template-columns:minmax(0,1fr) 86px 86px;gap:0;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.checkhead{background:#edf3ef;font-size:11px;font-weight:800;text-align:center;padding:8px 4px;border-bottom:1px solid var(--line)}
+.checkname{padding:9px 8px;border-bottom:1px solid var(--line);font-size:13px;display:flex;align-items:center}
+.choice{display:flex;align-items:center;justify-content:center;border-bottom:1px solid var(--line);border-left:1px solid var(--line);padding:7px 2px}
+.choice input{width:19px;height:19px;accent-color:var(--green2)}
+.checktable .checkname:nth-last-child(-n+3),.checktable .choice:nth-last-child(-n+2){border-bottom:0}
+.checktable small{font-size:10px;color:var(--muted)}
+.rowhead{font-size:12px;font-weight:800;background:#edf3ef;padding:8px;border-radius:8px;margin:12px 0 8px}
+.trip{border:1px solid var(--line);border-radius:12px;padding:12px;margin:10px 0}
+.triptitle{font-weight:800;color:var(--green);font-size:13px;margin-bottom:8px}
+.tripgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.tripgrid .wide{grid-column:1/-1}
+.signature{border:1px dashed #9eada3;border-radius:10px;background:#fbfdfb;touch-action:none;width:100%;height:120px;display:block}
+.sigtools{display:flex;justify-content:space-between;align-items:center;font-size:11px;color:var(--muted);margin:5px 0 12px}
+.actions{position:fixed;bottom:0;left:0;right:0;background:#ffffffed;backdrop-filter:blur(10px);border-top:1px solid var(--line);padding:12px max(14px,env(safe-area-inset-right)) calc(12px + env(safe-area-inset-bottom));display:flex;gap:9px;justify-content:center}
+button{border:0;border-radius:12px;padding:13px 16px;font:700 14px system-ui;cursor:pointer}
+.primary{background:var(--green);color:white;flex:1;max-width:420px}.secondary{background:#e8efea;color:var(--green)}
+.note{font-size:11px;color:var(--muted);line-height:1.5}.required{color:var(--red)}
+.pill{display:inline-block;background:#e8f2eb;color:var(--green);padding:4px 8px;border-radius:30px;font-size:10px;font-weight:800}
+.hidden{display:none}.status{font-size:12px;color:var(--green2);font-weight:700;margin-top:8px;min-height:18px}
+@media(min-width:650px){main{padding-top:22px}.grid{grid-template-columns:repeat(4,minmax(0,1fr))}.grid .span2{grid-column:span 2}}
+</style>
+</head>
+<body>
+<header>
+ <div class="eyebrow">PT DUA SAMUDERA PERKASA</div>
+ <h1>DSP Digital P2H & Log Book</h1>
+ <p>Pre-start Harian Inspeksi Kendaraan · Daily Log Book LV & Bus</p>
+</header>
+<main>
+ <div class="progress"><span class="active"></span><span class="active"></span><span class="active"></span></div>
+ <section class="card">
+  <span class="pill">IDENTITAS KENDARAAN</span>
+  <h2 style="margin-top:9px">Data pemeriksaan</h2><p class="sub">Identitas ini digunakan bersama untuk kedua bagian dokumen.</p>
+  <div class="grid">
+   <div class="field"><label>Tanggal <span class="required">*</span></label><input id="date" type="date" required></div>
+   <div class="field"><label>No. Unit <span class="required">*</span></label><input id="unit" placeholder="Contoh: BS10 12" required></div>
+   <div class="field"><label>KM / HM</label><input id="meter" placeholder="Contoh: 83025"></div>
+   <div class="field"><label>Lokasi</label><input id="location" placeholder="Lokasi pemeriksaan"></div>
+   <div class="field"><label>Shift</label><select id="shift"><option value="">Pilih shift</option><option>S</option><option>M</option></select></div>
+   <div class="field"><label>Driver / Pengemudi <span class="required">*</span></label><input id="driver" placeholder="Nama driver" required></div>
+   <div class="field"><label>Diperiksa oleh</label><input id="inspector" placeholder="Nama pemeriksa"></div>
+   <div class="field"><label>KM/HM isi fuel</label><input id="fuelMeter" placeholder="KM / HM"></div>
+   <div class="field"><label>Liter isi fuel</label><input id="fuelLiter" type="number" min="0" step="0.1" placeholder="Liter"></div>
+  </div>
+ </section>
+
+ <section class="card">
+  <span class="pill">DSP/F/GA/007</span><h2 style="margin-top:9px">Pre-start Harian Inspeksi Kendaraan</h2>
+  <p class="sub">Pilih satu kondisi untuk setiap item. Untuk kebocoran, pilih Ada atau Tidak Ada.</p>
+  <div class="rowhead">A. Pemeriksaan permukaan / cairan</div>
+  <div id="surface"></div>
+  <div class="rowhead">B. Pemeriksaan kondisi komponen</div>
+  <div id="condition"></div>
+  <div class="field" style="margin-top:12px"><label>Catatan kondisi unit</label><textarea id="notes" rows="3" placeholder="Tuliskan temuan atau catatan kondisi kendaraan..."></textarea></div>
+  <h3>Tanda tangan driver</h3>
+  <canvas id="sigDriver" class="signature"></canvas><div class="sigtools"><span>Tanda tangan dengan jari</span><button class="secondary" type="button" onclick="clearSig('sigDriver')">Hapus</button></div>
+ </section>
+
+ <section class="card">
+  <span class="pill">DSP/F/GA/006</span><h2 style="margin-top:9px">Daily Log Book LV & Bus</h2>
+  <p class="sub">Isi maksimal enam perjalanan. KM awal dan akhir mengikuti pencatatan odometer.</p>
+  <div id="trips"></div>
+  <h3>Dibuat oleh — tanda tangan</h3>
+  <canvas id="sigCreated" class="signature"></canvas><div class="sigtools"><span>Tanda tangan pembuat</span><button class="secondary" type="button" onclick="clearSig('sigCreated')">Hapus</button></div>
+  <h3>Diperiksa oleh — tanda tangan</h3>
+  <canvas id="sigChecked" class="signature"></canvas><div class="sigtools"><span>Tanda tangan pemeriksa</span><button class="secondary" type="button" onclick="clearSig('sigChecked')">Hapus</button></div>
+  <div class="field"><label>Nama pembuat</label><input id="createdBy" placeholder="Nama pembuat log book"></div>
+  <div class="field" style="margin-top:9px"><label>Nama pemeriksa log book</label><input id="checkedBy" placeholder="Nama pemeriksa"></div>
+ </section>
+ <section class="card">
+  <h2>Hasil dokumen</h2>
+  <p class="sub">PDF terdiri dari dua bagian dalam satu file, dengan kode dokumen asli DSP.</p>
+  <div class="note">Catatan prototipe: logo dan stempel sertifikasi belum dimasukkan karena file logo asli belum tersedia. Format tabel dan isi form mengikuti foto master yang diberikan. Pastikan hasil PDF diperiksa GA sebelum digunakan sebagai dokumen terkendali.</div>
+  <div class="status" id="status"></div>
+ </section>
+</main>
+<div class="actions">
+ <button class="secondary" type="button" onclick="resetForm()">Reset</button>
+ <button class="primary" type="button" onclick="makePDF()">Buat PDF & Kirim WhatsApp</button>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
+<script>
+const surfaceItems=['Oli Mesin','Oli Rem / Brake','Air Radiator','Oli Steering / Kemudi','Air Wiper','Tangki Cadangan Air','Air Aki','Bahan Bakar/BBM'];
+const leftItems=['Tali Kipas','Terminal Aki','Roda dan Tekanan','Kekencangan Baut Roda','Periksa Badan Mobil','Kaca Spion','Semua Lampu','Klakson','Pembersih Kaca / Wiper','Sabuk Pengaman','Fungsi Steering / Kemudi'];
+const rightItems=['Instrumen Panel','Fungsi Parking Brake','Fungsi Kopling','Fungsi Tuas Transmisi','Fungsi Service Brake','Alarm Mundur','Lampu Rotary','Alat Pemadam Api','Dongkrak & Kunci','Roda Cadangan'];
+function makeChecks(id,items,kind){
+ const root=document.getElementById(id);
+ root.innerHTML='<div class="checktable"><div class="checkhead">PERIKSA</div><div class="checkhead">'+(kind==='surface'?'CUKUP':'BAIK')+'</div><div class="checkhead">'+(kind==='surface'?'KURANG':'TIDAK BAIK')+'</div>'+
+ items.map((x,i)=>`<div class="checkname">${x}</div><div class="choice"><input type="radio" name="${id}_${i}" value="${kind==='surface'?'Cukup':'Baik'}" aria-label="${x} ${kind==='surface'?'cukup':'baik'}"></div><div class="choice"><input type="radio" name="${id}_${i}" value="${kind==='surface'?'Kurang':'Tidak Baik'}" aria-label="${x} ${kind==='surface'?'kurang':'tidak baik'}"></div>`).join('')+'</div>';
+}
+makeChecks('surface',surfaceItems,'surface');makeChecks('condition',leftItems.concat(rightItems),'condition');
+const leak=document.createElement('div');leak.className='field';leak.style.marginTop='10px';leak.innerHTML='<label>Kebocoran Oli/Air</label><select id="leak"><option value="">Pilih kondisi</option><option>Ada</option><option>Tidak Ada</option></select>';document.getElementById('surface').appendChild(leak);
+const tripRoot=document.getElementById('trips');
+for(let i=1;i<=6;i++){tripRoot.insertAdjacentHTML('beforeend',`<div class="trip"><div class="triptitle">PERJALANAN ${i}</div><div class="tripgrid">
+<div class="field"><label>Jam awal</label><input id="t${i}start" type="time"></div>
+<div class="field"><label>Jam akhir</label><input id="t${i}end" type="time"></div>
+<div class="field"><label>KM awal</label><input id="t${i}km1" inputmode="decimal" placeholder="KM awal"></div>
+<div class="field"><label>KM akhir</label><input id="t${i}km2" inputmode="decimal" placeholder="KM akhir"></div>
+<div class="field"><label>HM awal</label><input id="t${i}hm1" placeholder="HM awal"></div>
+<div class="field"><label>HM akhir</label><input id="t${i}hm2" placeholder="HM akhir"></div>
+<div class="field wide"><label>Rute / Tujuan</label><input id="t${i}route" placeholder="Contoh: Mess – Bandara – Office"></div>
+<div class="field wide"><label>Job / Pekerjaan</label><input id="t${i}job" placeholder="Contoh: Antar jemput karyawan"></div>
+<div class="field wide"><label>Driver / Pengemudi</label><input id="t${i}driver" placeholder="Nama pengemudi"></div>
+</div></div>`)}
+document.getElementById('date').value=new Date().toISOString().slice(0,10);
+function val(id){return document.getElementById(id)?.value||''}
+function selected(name){return document.querySelector(`input[name="${name}"]:checked`)?.value||''}
+function setupSig(id){const c=document.getElementById(id),ctx=c.getContext('2d');function resize(){const old=c.width?c.toDataURL():null;c.width=c.clientWidth*devicePixelRatio;c.height=120*devicePixelRatio;ctx.scale(devicePixelRatio,devicePixelRatio);ctx.lineWidth=2;ctx.lineCap='round';ctx.strokeStyle='#14251b';if(old){let im=new Image();im.onload=()=>ctx.drawImage(im,0,0,c.clientWidth,120);im.src=old}}resize();let drawing=false,last=null;function pos(e){let r=c.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top}}c.addEventListener('pointerdown',e=>{drawing=true;last=pos(e);c.setPointerCapture(e.pointerId)});c.addEventListener('pointermove',e=>{if(!drawing)return;let p=pos(e);ctx.beginPath();ctx.moveTo(last.x,last.y);ctx.lineTo(p.x,p.y);ctx.stroke();last=p});c.addEventListener('pointerup',()=>drawing=false);c.addEventListener('pointercancel',()=>drawing=false)}
+['sigDriver','sigCreated','sigChecked'].forEach(setupSig);
+function clearSig(id){let c=document.getElementById(id);c.getContext('2d').clearRect(0,0,c.width,c.height)}
+function sigData(id){let c=document.getElementById(id);return c.toDataURL('image/png')}
+function addText(doc,text,x,y,max=0){doc.text(String(text||'-'),x,y,max?{maxWidth:max}:{});}
+function makePDF(){
+ if(!val('date')||!val('unit')||!val('driver')){alert('Tanggal, No. Unit, dan Driver wajib diisi.');return}
+ if(!window.jspdf){document.getElementById('status').textContent='Generator PDF belum siap. Pastikan internet aktif, lalu muat ulang halaman.';alert('Generator PDF belum siap. Pastikan internet aktif, lalu muat ulang halaman.');return}
+ const {jsPDF}=window.jspdf,doc=new jsPDF({orientation:'portrait',unit:'mm',format:'a4'});
+ const W=210,margin=5,date=new Date(val('date')+'T00:00:00').toLocaleDateString('id-ID');
+ const box=(x,y,w,h)=>doc.rect(x,y,w,h);
+ const header=(title,code,y)=>{doc.setDrawColor(35);doc.setLineWidth(.25);box(margin,y,W-2*margin,10);doc.setFont('helvetica','bold');doc.setFontSize(8);doc.text('PT. DUA SAMUDERA PERKASA',margin+2,y+4);doc.setFontSize(9);doc.text(title,W/2,y+5,{align:'center'});doc.setFontSize(6);doc.text(code,W-margin-2,y+8,{align:'right'});};
+ const meta=(y)=>{let fields=[['TANGGAL',date,39],['NO. UNIT',val('unit'),38],['KM / HM',val('meter'),37],['LOKASI',val('location'),48],['SHIFT',val('shift'),33]];let x=margin;doc.setFontSize(5.8);fields.forEach(([k,v,w])=>{box(x,y,w,7);doc.setFont('helvetica','bold');doc.text(k,x+1,y+2.7);doc.setFont('helvetica','normal');doc.text(String(v||'-').slice(0,22),x+1,y+5.6);x+=w;});};
+ // P2H: first half of the same portrait sheet
+ header('PRE-START HARIAN INSPEKSI KENDARAAN · LIGHT VEHICLE DAILY PRE-START','DSP/F/GA/007',5);
+ doc.setFont('helvetica','bold');doc.setFontSize(6);doc.text('(LIGHT VEHICLE DAILY PRE-START INSPECTION)',W/2,17,{align:'center'});meta(19);
+ const surf=surfaceItems.map((x,i)=>[x,selected('surface_'+i)==='Cukup'?'✓':'',selected('surface_'+i)==='Kurang'?'✓':'']);
+ surf.push(['Kebocoran Oli/Air',val('leak')==='Ada'?'✓':'',val('leak')==='Tidak Ada'?'✓':'']);
+ const left=leftItems.map((x,i)=>[x,selected('condition_'+i)==='Baik'?'✓':'',selected('condition_'+i)==='Tidak Baik'?'✓':'']);
+ const right=rightItems.map((x,i)=>[x,selected('condition_'+(i+leftItems.length))==='Baik'?'✓':'',selected('condition_'+(i+leftItems.length))==='Tidak Baik'?'✓':'']);
+ const common={theme:'grid',styles:{fontSize:5.1,cellPadding:1,lineWidth:.15,minCellHeight:4},headStyles:{fillColor:[235,241,237],textColor:20,fontSize:5.2},margin:{top:0,bottom:0}};
+ doc.autoTable({...common,startY:28,head:[['PERIKSA PERMUKAAN','CUKUP','KURANG']],body:surf,columnStyles:{0:{cellWidth:35},1:{cellWidth:9,halign:'center'},2:{cellWidth:9,halign:'center'}},margin:{left:5,right:160}});
+ doc.autoTable({...common,startY:28,head:[['PERIKSA','BAIK','TIDAK BAIK']],body:left,columnStyles:{0:{cellWidth:34},1:{cellWidth:8,halign:'center'},2:{cellWidth:10,halign:'center'}},margin:{left:59,right:105}});
+ doc.autoTable({...common,startY:28,head:[['PERIKSA','BAIK','TIDAK BAIK']],body:right,columnStyles:{0:{cellWidth:34},1:{cellWidth:8,halign:'center'},2:{cellWidth:10,halign:'center'}},margin:{left:112,right:52}});
+ doc.setFontSize(5.5);doc.setFont('helvetica','bold');doc.text('ISI FUEL',5,91);doc.setFont('helvetica','normal');box(5,92,49,9);doc.text('KM/HM: '+(val('fuelMeter')||'-'),7,96);doc.text('LITER: '+(val('fuelLiter')||'-'),7,99);
+ box(57,92,148,15);doc.setFont('helvetica','bold');doc.text('CATATAN KONDISI UNIT:',59,96);doc.setFont('helvetica','normal');doc.text(doc.splitTextToSize(val('notes')||'-',142),59,100);
+ doc.text('Driver: '+val('driver'),5,105);doc.text('Diperiksa oleh: '+(val('inspector')||'-'),55,105);
+ doc.addImage(sigData('sigDriver'),'PNG',5,107,27,9);doc.setFontSize(5);doc.text('Tanda tangan driver',5,117);
+ doc.setFont('helvetica','italic');doc.text('PERIKSA KENDARAAN SEBELUM KENDARAAN ANDA OPERASIKAN',W/2,120,{align:'center'});
+ // Daily Log Book continues below on the same A4 page
+ header('DAILY LOG BOOK LV & BUS','DSP/F/GA/006',123);meta(134);
+ const tripRows=[];for(let i=1;i<=6;i++){tripRows.push([String(i),'Awal',val(`t${i}start`),val(`t${i}km1`),val(`t${i}hm1`),val(`t${i}route`),val(`t${i}job`),val(`t${i}driver`)],[String(i),'Akhir',val(`t${i}end`),val(`t${i}km2`),val(`t${i}hm2`),val(`t${i}route`),val(`t${i}job`),val(`t${i}driver`)]);}
+ doc.autoTable({startY:143,head:[['NO','WAKTU','JAM','KM','HM','RUTE / TUJUAN','JOB / PEKERJAAN','DRIVER']],body:tripRows,theme:'grid',styles:{fontSize:5.2,cellPadding:1.2,lineWidth:.15,minCellHeight:5.2},headStyles:{fillColor:[235,241,237],textColor:20,fontSize:5.2},columnStyles:{0:{cellWidth:7,halign:'center'},1:{cellWidth:12},2:{cellWidth:15},3:{cellWidth:17},4:{cellWidth:17},5:{cellWidth:49},6:{cellWidth:48},7:{cellWidth:35}},margin:{left:5,right:5}});
+ doc.setFontSize(6);doc.setFont('helvetica','bold');doc.text('DIBUAT OLEH: '+(val('createdBy')||val('driver')),5,228);doc.text('DIPERIKSA OLEH: '+(val('checkedBy')||val('inspector')||'-'),108,228);
+ doc.addImage(sigData('sigCreated'),'PNG',38,230,28,10);doc.addImage(sigData('sigChecked'),'PNG',151,230,28,10);doc.setFont('helvetica','normal');doc.setFontSize(5.5);doc.text('Nama / Tanda tangan',5,244);doc.text('Nama / Tanda tangan',108,244);
+ const blob=doc.output('blob'),fileName=`DSP_P2H_${val('unit').replace(/[^a-z0-9]/gi,'_')}_${val('date')}.pdf`;
+ const file=new File([blob],fileName,{type:'application/pdf'}),status=document.getElementById('status');
+ status.textContent='PDF berhasil dibuat. Menyiapkan WhatsApp...';
+ if(navigator.canShare&&navigator.canShare({files:[file]})&&navigator.share){navigator.share({files:[file],title:'Laporan DSP P2H & Log Book',text:`Laporan P2H dan Daily Log Book unit ${val('unit')} tanggal ${date}`}).then(()=>status.textContent='Menu berbagi dibuka. Pilih WhatsApp dan tujuan pengiriman.').catch(()=>{doc.save(fileName);status.textContent='PDF diunduh. Lampirkan file tersebut di WhatsApp.';});}
+ else{doc.save(fileName);const msg=encodeURIComponent(`Laporan DSP P2H & Daily Log Book\nUnit: ${val('unit')}\nTanggal: ${date}\nDriver: ${val('driver')}\nPDF sudah diunduh, silakan lampirkan file pada chat WhatsApp.`);window.open('https://wa.me/?text='+msg,'_blank');status.textContent='PDF diunduh. WhatsApp dibuka; lampirkan PDF yang sudah diunduh.';}
+}
+function resetForm(){if(!confirm('Hapus seluruh isian form?'))return;document.querySelectorAll('input').forEach(x=>{if(x.type==='radio')x.checked=false;else if(x.type!=='date')x.value=''});document.querySelectorAll('textarea').forEach(x=>x.value='');document.querySelectorAll('select').forEach(x=>x.selectedIndex=0);['sigDriver','sigCreated','sigChecked'].forEach(clearSig);document.getElementById('date').value=new Date().toISOString().slice(0,10);document.getElementById('status').textContent='Form dikosongkan.'}
+</script>
+</body></html>
