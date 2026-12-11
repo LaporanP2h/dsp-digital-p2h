@@ -100,8 +100,8 @@ async function makePDF(){
   ctx.fillStyle='#fff';ctx.fillRect(0,0,MASTER_W,MASTER_H);ctx.drawImage(img,0,0,MASTER_W,MASTER_H);
   const date=dateText();
   // P2H identity values: centered in the blank cells of the official master.
-  canvasText(ctx,date,281,169,8,'center',180);canvasText(ctx,v('unit'),488,169,8,'center',170);canvasText(ctx,v('meter'),727,169,8,'center',200);canvasText(ctx,v('location'),933,169,8,'center',145);
-  if(v('shift')==='S')canvasCheck(ctx,1058,166);if(v('shift')==='M')canvasCheck(ctx,1098,166);
+  canvasText(ctx,date,281,186,8,'center',180);canvasText(ctx,v('unit'),488,186,8,'center',170);canvasText(ctx,v('meter'),727,186,8,'center',200);canvasText(ctx,v('location'),933,186,8,'center',145);
+  if(v('shift')==='S')canvasCheck(ctx,1058,181);if(v('shift')==='M')canvasCheck(ctx,1098,181);
   const surfaceY=[296,324,351,385,420,455,490,520];
   surfaceY.forEach((y,i)=>{const s=selected('s'+i);if(s==='Cukup')canvasCheck(ctx,294,y);if(s==='Kurang')canvasCheck(ctx,381,y)});
   const leak=selected('leak');if(leak==='Ada')canvasCheck(ctx,318,556);if(leak==='Tidak Ada')canvasCheck(ctx,420,556);

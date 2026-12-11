@@ -1,4 +1,4 @@
-const CACHE='dsp-p2h-v9-local-pdf';
+const CACHE='dsp-p2h-v9-1-header-align';
 const ASSETS=['./','./index.html','./app.js','./manifest.webmanifest','./DSP_LOGO.png','./DSP_EMBLEM.png','./master_bg.jpg'];
 self.addEventListener('install',event=>{event.waitUntil((async()=>{const cache=await caches.open(CACHE);await Promise.all(ASSETS.map(async asset=>{try{const response=await fetch(asset,{cache:'reload'});if(response.ok)await cache.put(asset,response)}catch(e){}}));await self.skipWaiting()})())});
 self.addEventListener('activate',event=>event.waitUntil((async()=>{const keys=await caches.keys();await Promise.all(keys.filter(key=>key!==CACHE).map(key=>caches.delete(key)));await self.clients.claim()})()));
