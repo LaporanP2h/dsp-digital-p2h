@@ -3,8 +3,10 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#ffffff"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default">
-<link rel="manifest" href="manifest.webmanifest">
-<title>DSP P2H Digital</title>
+<link rel="manifest" href="manifest.webmanifest?v=10">
+<link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=10">
+<link rel="icon" type="image/png" sizes="192x192" href="./dsp-icon-192.png?v=10">
+<title>DSP GA Digital · P2H Kendaraan</title>
 <style>
 :root{--g:#123b2a;--g2:#216b49;--bg:#f3f6f4;--line:#dce5de;--muted:#65746a;--ink:#17251c;--danger:#a33a32}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,Segoe UI,Arial,sans-serif}
@@ -95,12 +97,90 @@ body[data-theme="dark"] .theme-toggle{background:#ffffff20}
 .pdf-preview-actions button{flex:1;min-height:48px}
 body.preview-open{overflow:hidden}
 #makePdfBtn:disabled{opacity:.7;filter:saturate(.7)}
+
+/* V10 CORPORATE POLISH — presentation only; P2H data/PDF coordinates remain unchanged */
+.hero{min-height:0;padding:calc(15px + env(safe-area-inset-top)) max(18px,calc((100% - 780px)/2)) 30px;border-radius:0 0 26px 26px;box-shadow:0 8px 26px #073d7218}
+.hero-top{display:flex;align-items:center;justify-content:space-between;gap:12px;position:relative;z-index:2}
+.brand-lockup{display:flex;align-items:center;gap:11px;min-width:0}
+.company-mark{width:50px;height:50px;flex:0 0 50px;border-radius:14px;background:#fff;box-shadow:0 3px 12px #001c3b24;overflow:hidden}
+.company-mark img{width:43px;height:43px;object-fit:contain}
+.brand-copy{display:flex;flex-direction:column;gap:3px;min-width:0}
+.brand-copy strong{font-size:11px;line-height:1.2;letter-spacing:.035em;color:#fff;white-space:normal}
+.brand-copy small{font-size:9px;line-height:1.2;letter-spacing:.11em;font-weight:800;color:#c9e2f8}
+.hero-tools{display:flex;align-items:center;gap:7px;flex:0 0 auto}
+.online-pill{font-size:9px;padding:5px 8px;background:#ffffff12}
+.theme-toggle{width:36px;height:36px;padding:0;display:grid;place-items:center;border-radius:50%;font-size:17px;background:#ffffff20;border-color:#ffffff55}
+.theme-toggle span:last-child{display:none}
+.hero-copy{margin:20px 0 0 61px}
+.hero-copy small{font-size:9px;letter-spacing:.14em}
+.hero-copy h1{font-size:clamp(25px,6vw,31px);margin:6px 0 5px}
+.hero-copy p{font-size:12px;max-width:330px}
+.hero-wave{height:38px;bottom:-20px;opacity:.16}
+main{padding:14px 14px calc(112px + env(safe-area-inset-bottom));max-width:790px}
+.topline{font-size:11px;margin:9px 3px 13px;gap:10px}
+.card,.home-card{border-radius:18px;padding:16px;margin:11px 0;box-shadow:0 6px 18px #164e7a0b}
+.home-card{padding:0;overflow:hidden}
+.welcome{padding:8px 4px 13px}
+.welcome h2{font-size:24px;letter-spacing:-.025em}
+.welcome p{line-height:1.55}
+.vehicle-illustration{height:142px;position:relative;overflow:hidden}
+.vehicle-illustration:before,.vehicle-illustration:after{content:"";position:absolute;border:1px solid #ffffff35;border-radius:50%;width:210px;height:210px}
+.vehicle-illustration:before{left:-70px;top:-120px}.vehicle-illustration:after{right:-75px;bottom:-165px}
+.vehicle-icon{font-size:72px;filter:drop-shadow(0 8px 8px #17436b44)}
+.home-card-body{padding:17px 18px 18px}
+.home-card-body h2{font-size:21px;letter-spacing:-.02em}
+.home-primary{min-height:48px;border-radius:12px}
+.form-brand{border-radius:14px;padding:10px 14px;margin:8px 0 11px;box-shadow:0 5px 16px #155b8b10}
+.form-brand img{width:min(205px,62vw);height:76px}
+.form-brand span{font-size:9px;letter-spacing:.14em}
+.form-card{scroll-margin-top:10px}
+.section-title{margin-top:17px}
+.item{gap:8px}
+.itemname{line-height:1.35}
+.trip{border-radius:13px}
+.sig{height:112px}
+.actions{padding:10px 14px calc(10px + env(safe-area-inset-bottom));gap:8px}
+.actions button{min-height:48px;border-radius:12px}
+.pdf-preview-head{padding-left:15px;padding-right:15px}
+.pdf-preview-actions button{border-radius:12px}
+body[data-theme="dark"] .brand-copy strong{color:#fff}
+body[data-theme="dark"] .brand-copy small{color:#c9dcf3}
+body[data-theme="dark"] .company-mark{background:#fff}
+body[data-theme="dark"] .hero{box-shadow:0 8px 26px #0003}
+@media(max-width:420px){
+ .hero{padding-left:14px;padding-right:14px}
+ .company-mark{width:46px;height:46px;flex-basis:46px}
+ .company-mark img{width:40px;height:40px}
+ .brand-copy strong{font-size:9px;max-width:175px}
+ .brand-copy small{font-size:8px}
+ .hero-tools{gap:5px}
+ .online-pill{font-size:8px;padding:4px 6px}
+ .hero-copy{margin-left:57px;margin-top:17px}
+ .hero-copy h1{font-size:26px}
+ .topline{align-items:flex-start}
+ .card,.home-card{padding:14px}
+ .home-card{padding:0}
+ .form-brand img{height:68px}
+ .itemname{font-size:11.5px}
+ .segment span{min-width:43px;padding:7px 6px}
+}
+@media(max-width:350px){.online-pill{display:none}.hero-copy{margin-left:0}.hero-tools{margin-left:auto}}
+
 </style>
 </head>
 <body data-theme="light">
 <header class="hero">
-  <div class="hero-top"><span class="company-mark"><img src="DSP_EMBLEM.png" alt="Logo DSP"></span><span class="site-tag">DEPARTEMEN GENERAL AFFAIR</span><button id="themeToggle" class="theme-toggle" type="button" aria-label="Aktifkan mode malam"><span id="themeIcon">☾</span><span id="themeText">Mode malam</span></button><span id="offlineBadge" class="online-pill">Memeriksa koneksi…</span></div>
-  <div class="hero-copy"><small>PT DUA SAMUDERA PERKASA</small><h1>P2H Kendaraan</h1><p>Inspeksi harian & Daily Log Book LV / Bus</p></div>
+  <div class="hero-top">
+    <div class="brand-lockup">
+      <span class="company-mark"><img src="DSP_EMBLEM.png" alt="Lambang DSP"></span>
+      <span class="brand-copy"><strong>PT DUA SAMUDERA PERKASA</strong><small>DEPARTEMEN GENERAL AFFAIR</small></span>
+    </div>
+    <div class="hero-tools">
+      <span id="offlineBadge" class="online-pill">Memeriksa koneksi…</span>
+      <button id="themeToggle" class="theme-toggle" type="button" aria-label="Aktifkan mode malam"><span id="themeIcon">☾</span><span id="themeText">Mode malam</span></button>
+    </div>
+  </div>
+  <div class="hero-copy"><small>DSP GA DIGITAL · MODUL TRANSPORTASI</small><h1>P2H Kendaraan</h1><p>Inspeksi harian & Daily Log Book LV / Bus</p></div>
   <div class="hero-wave"></div>
 </header>
 <main>
@@ -170,7 +250,7 @@ body.preview-open{overflow:hidden}
   </div>
 </div>
 
-<script src="app.js"></script>
+<script src="app.js?v=10"></script>
 
 
 
