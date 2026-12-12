@@ -1,10 +1,10 @@
 {
-  "name": "DSP GA Digital | P2H Kendaraan",
-  "short_name": "DSP P2H",
-  "start_url": "./?v=10",
+  "name": "DSP GA Digital",
+  "short_name": "DSP GA",
+  "start_url": "./",
   "display": "standalone",
   "background_color": "#f3f8fc",
-  "theme_color": "#0b4f83",
+  "theme_color": "#ffffff",
   "icons": [
     {
       "src": "./dsp-icon-192.png",

@@ -1,5 +1,5 @@
-const CACHE='dsp-ga-digital-v10-corporate';
-const ASSETS=['./','./?v=10','./index.html','./app.js?v=10','./manifest.webmanifest?v=10','./DSP_LOGO.png','./DSP_EMBLEM.png','./FORM_P2H.pdf','./master_bg.jpg','./dsp-icon-192.png','./dsp-icon-512.png','./apple-touch-icon.png'];
+const CACHE='dsp-p2h-v9-2-notes-layout';
+const ASSETS=['./','./index.html','./app.js','./manifest.webmanifest','./DSP_LOGO.png','./DSP_EMBLEM.png','./master_bg.jpg','./dsp-icon-192.png','./dsp-icon-512.png','./apple-touch-icon.png'];
 self.addEventListener('install',event=>{event.waitUntil((async()=>{const cache=await caches.open(CACHE);await Promise.all(ASSETS.map(async asset=>{try{const response=await fetch(asset,{cache:'reload'});if(response.ok)await cache.put(asset,response)}catch(e){}}));await self.skipWaiting()})())});
 self.addEventListener('activate',event=>event.waitUntil((async()=>{const keys=await caches.keys();await Promise.all(keys.filter(key=>key!==CACHE).map(key=>caches.delete(key)));await self.clients.claim()})()));
 self.addEventListener('fetch',event=>{const req=event.request;if(req.method!=='GET')return;const url=new URL(req.url);if(url.origin!==self.location.origin)return;event.respondWith((async()=>{const cache=await caches.open(CACHE);const cached=await cache.match(req);if(cached)return cached;try{const response=await fetch(req);if(response.ok)await cache.put(req,response.clone());return response}catch(e){if(req.mode==='navigate')return (await cache.match('./index.html'))||Response.error();return Response.error()}})())});

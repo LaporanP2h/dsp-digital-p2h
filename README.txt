@@ -1,34 +1,26 @@
-DSP GA DIGITAL V10 — CORPORATE EDITION
+DSP P2H DIGITAL V9.2 — CONDITION NOTES LAYOUT PATCH
 
-Basis: DSP P2H Digital V9.1 (PDF Local Engine + approved header alignment + DSP icon assets).
+Perubahan tunggal:
+- Catatan Kondisi Unit diberi inset kiri lebih lega.
+- Posisi teks diturunkan sedikit agar terpisah dari judul.
+- Lebar pembungkus teks disesuaikan agar tidak melewati batas kotak.
+- Kapasitas baris dinaikkan menjadi 5 baris.
 
-Perapihan V10:
-- Header aplikasi dirapikan dengan lockup lambang DSP dan identitas PT Dua Samudera Perkasa / Departemen General Affair.
-- Palet putih-biru korporat dipertahankan sebagai mode siang; mode malam tetap tersedia.
-- Tombol tema dan status koneksi ditata ulang agar lebih seimbang di layar HP.
-- Kartu dashboard, formulir, jarak, tombol bawah, dan preview PDF diseragamkan.
-- Ikon iOS/Android DSP tetap disertakan.
-- Cache Service Worker dinaikkan ke V10 agar perangkat mengambil aset tampilan terbaru.
+Tidak diubah:
+- Master PDF dan ukuran halaman.
+- Header P2H yang sudah disetujui pada V9.1.
+- Tabel pemeriksaan, Fuel, tanda tangan, Daily Log Book.
+- Mesin PDF lokal, preview, unduh, bagikan.
+- Identitas/logo aplikasi dan ikon iPhone/Android.
 
-Fungsi yang dipertahankan:
-- Form P2H dan Daily Log Book dalam satu halaman pengisian.
-- Draft lokal dan tanda tangan.
-- Mesin PDF lokal, pratinjau, unduh, dan bagikan.
-- Master PDF dan koordinat PDF V9.1, termasuk koreksi header yang telah disetujui.
-- Tidak ada perubahan pada data field, pemeriksaan, atau koordinat PDF.
-
-Isi paket:
-index.html, app.js, sw.js, manifest.webmanifest, FORM_P2H.pdf, master_bg.jpg,
-DSP_LOGO.png, DSP_EMBLEM.png, apple-touch-icon.png, dsp-icon-192.png,
-dsp-icon-512.png, README.txt.
-
-DEPLOY:
+Deploy:
 1. Extract ZIP.
-2. Upload seluruh file ke root repository dsp-digital-p2h pada branch main.
-3. Replace file dengan nama yang sama.
-4. Commit changes.
-5. Tunggu deployment Vercel berstatus Ready.
-6. Pada iPhone: hapus ikon P2H lama dari Home Screen, buka URL melalui Safari, lalu Share > Add to Home Screen.
-7. Buka aplikasi baru dan periksa ikon, mode siang/malam, form, serta PDF.
+2. Upload dan replace seluruh 12 file di root repository GitHub.
+3. Commit ke branch main.
+4. Tunggu Vercel Ready.
+5. Tutup aplikasi/PWA di HP, lalu buka kembali.
 
-Catatan: perubahan V10 berfokus pada presentasi dan cache. Hasil PDF tetap mengikuti mesin dan layout V9.1 yang sudah disetujui. Uji pada perangkat setelah deployment sebelum dipakai seluruh driver.
+QA:
+- JavaScript diperiksa dengan node --check.
+- ZIP diuji integritasnya.
+- Validasi visual akhir dilakukan melalui PDF hasil pengisian di perangkat.

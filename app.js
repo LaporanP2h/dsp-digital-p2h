@@ -111,7 +111,7 @@ async function makePDF(){
   rightY.forEach((y,i)=>{const s=selected('c'+(i+11));if(s==='Baik')canvasCheck(ctx,1020,y);if(s==='Tidak Baik')canvasCheck(ctx,1094,y)});
   canvasText(ctx,v('fuelMeter'),174,650,8,'center',125);canvasText(ctx,v('fuelLiter'),327,650,8,'center',110);
   canvasText(ctx,v('driver'),174,760,8,'center',125);canvasText(ctx,v('inspector'),327,760,8,'center',115);
-  wrapText(ctx,v('notes'),410,720,8,700,20,4);
+  wrapText(ctx,v('notes'),425,735,8,670,18,5);
   const driverSig=await loadSignature('sigDriver'),inspectorSig=await loadSignature('sigChecked');
   canvasSignature(ctx,driverSig,118,704,110,48);canvasSignature(ctx,inspectorSig,272,704,110,48);
   // Daily Log Book identity fields: positions corrected to the blank cells, not the labels.
